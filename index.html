@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academia de Mestres</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23E3C783%22/%3E%3Cstop offset=%221%22 stop-color=%22%239a7a3a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M50 4 L92 18 V58 C92 86 72 106 50 116 C28 106 8 86 8 58 V18 Z%22 fill=%22%23101827%22 stroke=%22url(%23g)%22 stroke-width=%225%22/%3E%3Cpath d=%22M30 34 L36 20 L43 30 L50 16 L57 30 L64 20 L70 34 Z%22 fill=%22url(%23g)%22/%3E%3Crect x=%2230%22 y=%2234%22 width=%2240%22 height=%224%22 fill=%22url(%23g)%22/%3E%3Cg transform=%22translate(50 62)%22%3E%3Cpolygon points=%220,-17 15,-8.5 15,8.5 0,17 -15,8.5 -15,-8.5%22 fill=%22%2318253A%22 stroke=%22url(%23g)%22 stroke-width=%223%22/%3E%3Cpolygon points=%220,-8 7,4 -7,4%22 fill=%22none%22 stroke=%22%23E3C783%22 stroke-width=%222%22/%3E%3C/g%3E%3Cpath d=%22M18 92 C30 86 43 87 50 93 C57 87 70 86 82 92 V100 C70 94 57 95 50 101 C43 95 30 94 18 100 Z%22 fill=%22%23E8DFC9%22 stroke=%22%23C5A15A%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#101827">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#101827;--deep:#18253A;--ink:#0B1019;--gold:#C5A15A;--gold-l:#E3C783;--parch:#E8DFC9;
+  --grey:#A9B0BC;--ok:#579A78;--bad:#B85C5C;--line:rgba(197,161,90,.22);
+  --serif:'Cinzel','Trajan Pro',Georgia,serif;--sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ink);color:var(--parch);min-height:100vh;line-height:1.55;
+  background-image:radial-gradient(1200px 600px at 80% -10%,rgba(197,161,90,.07),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(24,37,58,.9),transparent 60%)}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--gold-l);letter-spacing:.03em;font-weight:600}
+a{color:var(--gold-l)}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
+.hidden{display:none!important}
+/* layout */
+#app{display:flex;min-height:100vh}
+aside{width:272px;flex:none;background:linear-gradient(180deg,var(--night),var(--ink));border-right:1px solid var(--line);
+  display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:30;transition:transform .25s}
+.brand{display:flex;gap:12px;align-items:center;padding:22px 20px 16px}
+.brand b{font-family:var(--serif);font-size:15px;color:var(--gold-l);line-height:1.15;letter-spacing:.06em}
+.brand small{display:block;color:var(--grey);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;margin-top:2px;font-family:var(--sans)}
+.orn{height:14px;margin:0 20px 10px;opacity:.8}
+nav{padding:4px 12px 20px;flex:1}
+nav .grp{font-size:10.5px;letter-spacing:.2em;color:var(--grey);text-transform:uppercase;padding:14px 10px 6px}
+nav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:8px;color:var(--parch);text-decoration:none;font-size:14px;border:1px solid transparent;transition:.15s}
+nav a:hover{background:rgba(197,161,90,.08)}
+nav a.on{background:linear-gradient(90deg,rgba(197,161,90,.18),rgba(197,161,90,.04));border-color:var(--line);color:var(--gold-l)}
+nav a svg{width:18px;height:18px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav a .tag{margin-left:auto;font-size:9.5px;letter-spacing:.08em;color:var(--grey);border:1px solid rgba(169,176,188,.3);border-radius:99px;padding:1px 7px}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header.top{display:flex;align-items:center;gap:14px;padding:14px 32px;border-bottom:1px solid var(--line);background:rgba(11,16,25,.82);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--gold-l);border-radius:8px;padding:6px 10px;font-size:18px}
+.top .grow{flex:1}
+.hello{font-size:14px;color:var(--grey)}.hello b{color:var(--parch);font-weight:600}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#8a6d34);color:var(--ink);display:grid;place-items:center;font-family:var(--serif);font-weight:700;border:2px solid var(--gold-l);flex:none}
+.lvl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.icon-btn{position:relative;background:none;border:1px solid var(--line);border-radius:10px;width:40px;height:40px;color:var(--gold-l);display:grid;place-items:center}
+.icon-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7}
+.content{padding:32px;max-width:1280px;width:100%;margin:0 auto;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-title{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.page-title h1{font-size:28px}
+.sub{color:var(--grey);font-size:14px;margin-bottom:20px}
+.divider{display:flex;align-items:center;gap:12px;margin:6px 0 24px;color:var(--gold)}
+.divider::before,.divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+/* cards */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(180deg,var(--deep),#142033);border:1px solid var(--line);border-radius:12px;padding:20px;position:relative}
+.card.parch{background:linear-gradient(180deg,#EFE6D0,#E3D9BF);color:#2a2a2a}
+.card h3{font-size:15px;margin-bottom:10px}
+.card.hero{border-color:rgba(227,199,131,.5);box-shadow:0 0 0 1px rgba(227,199,131,.08),0 10px 40px -10px rgba(197,161,90,.18)}
+.kpi{font-family:var(--serif);font-size:30px;color:var(--gold-l);line-height:1.1}
+.kpi small{font-size:12px;color:var(--grey);font-family:var(--sans);display:block;letter-spacing:.06em;margin-top:4px;text-transform:uppercase}
+.bar{height:8px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));border-radius:99px;transition:width .6s}
+.muted{color:var(--grey);font-size:13px}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--gold-l)}
+.pill.ok{color:#8fd1b0;border-color:rgba(87,154,120,.5)}.pill.demo{color:#e8c88a;border-color:rgba(197,161,90,.5);background:rgba(197,161,90,.08)}
+.btn{background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#1a1408;border:0;border-radius:9px;padding:10px 18px;font-weight:600;font-size:14px;transition:.15s;display:inline-flex;gap:8px;align-items:center;text-decoration:none}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--gold-l);border:1px solid var(--line)}
+.btn.ghost:hover{background:rgba(197,161,90,.1)}
+.btn.danger{background:transparent;color:#e39a9a;border:1px solid rgba(184,92,92,.5)}
+.btn.sm{padding:5px 11px;font-size:12.5px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;text-align:center;text-decoration:none;color:var(--parch);font-size:13.5px;border:1px solid var(--line);border-radius:12px;background:var(--deep);transition:.2s}
+.quick a:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 24px -8px rgba(197,161,90,.3)}
+.quick svg{width:28px;height:28px;stroke:var(--gold-l);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+/* empty */
+.empty{text-align:center;padding:36px 20px;color:var(--grey);border:1px dashed var(--line);border-radius:12px}
+.empty svg{width:56px;height:56px;stroke:var(--gold);fill:none;stroke-width:1.2;opacity:.8;margin-bottom:10px}
+.empty h3{margin-bottom:6px}
+/* forms */
+label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin:14px 0 6px}
+input,textarea,select{width:100%;background:var(--ink);border:1px solid rgba(197,161,90,.3);border-radius:8px;color:var(--parch);padding:10px 12px;font:inherit;font-size:14px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold-l);box-shadow:0 0 0 3px rgba(197,161,90,.15)}
+textarea{min-height:120px;resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* lists */
+.stage{margin-bottom:26px}
+.stage h2{font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.stage h2 .n{width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-size:12px;flex:none}
+.disc{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--deep);text-decoration:none;color:inherit;transition:.15s}
+.disc:hover{border-color:var(--gold)}
+.disc .num{font-family:var(--serif);color:var(--gold);font-size:20px;width:34px;flex:none}
+.disc .t{flex:1;min-width:0}.disc .t b{display:block;font-weight:500}
+.lesson-row{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid rgba(197,161,90,.12)}
+.lesson-row:last-child{border:0}
+.check{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;flex:none;font-size:12px}
+.check.done{background:var(--ok);border-color:var(--ok);color:#fff}
+/* lesson reader */
+.reader{display:grid;grid-template-columns:230px 1fr;gap:28px}
+.toc{position:sticky;top:90px;align-self:start;font-size:13px}
+.toc a{display:block;padding:6px 10px;border-left:2px solid var(--line);color:var(--grey);text-decoration:none}
+.toc a:hover{color:var(--gold-l);border-color:var(--gold)}
+.prose{font-size:16px;line-height:1.75;color:#ddd4bd}
+.prose h2{font-size:22px;margin:30px 0 10px}.prose h3{font-size:17px;margin:22px 0 8px}
+.prose p{margin:0 0 14px}.prose ul,.prose ol{margin:0 0 14px 22px}.prose li{margin:4px 0}
+.prose blockquote{border-left:3px solid var(--gold);background:rgba(197,161,90,.08);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.prose code{background:var(--ink);padding:1px 6px;border-radius:5px;font-size:.9em}
+.prose strong{color:var(--gold-l)}
+.prose table{border-collapse:collapse;margin:14px 0;width:100%}.prose td,.prose th{border:1px solid var(--line);padding:8px 10px;text-align:left}.prose th{background:rgba(197,161,90,.1)}
+.prose pre.diag{background:var(--ink);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:14px 16px;margin:16px 0;overflow-x:auto;font:13px/1.6 ui-monospace,Menlo,monospace;color:var(--gold-l);white-space:pre}
+.prose img{max-width:100%;border-radius:8px}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-box{width:100%;max-width:440px;text-align:center}
+.login-box .card{text-align:left;margin-top:22px;padding:26px}
+.login-box h1{font-size:30px;margin-top:14px;letter-spacing:.1em}
+.tabs{display:flex;gap:6px;margin-bottom:6px}
+.tabs button{flex:1;background:none;border:0;border-bottom:2px solid var(--line);color:var(--grey);padding:8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.tabs button.on{color:var(--gold-l);border-color:var(--gold)}
+.notice{border:1px solid rgba(197,161,90,.4);background:rgba(197,161,90,.07);border-radius:10px;padding:12px 14px;font-size:13px;color:#e8d5a8}
+.err{color:#e39a9a;font-size:13px;margin-top:10px;min-height:18px}
+/* toast/modal */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--deep);border:1px solid var(--gold);color:var(--parch);padding:11px 20px;border-radius:10px;opacity:0;transition:.3s;z-index:100;pointer-events:none;max-width:90vw}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#modal{position:fixed;inset:0;background:rgba(5,8,13,.75);display:grid;place-items:center;z-index:90;padding:20px}
+#modal .box{background:var(--deep);border:1px solid var(--gold);border-radius:14px;padding:24px;max-width:460px;width:100%}
+pre.sql{background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;max-height:420px;font-size:12px;color:#cfd6e2}
+.scrim{display:none}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.reader{grid-template-columns:1fr}.toc{position:static;display:flex;flex-wrap:wrap;gap:6px}.toc a{border:1px solid var(--line);border-radius:99px}}
+@media(max-width:800px){
+  aside{position:fixed;left:0;transform:translateX(-100%)}aside.open{transform:none}
+  .scrim.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:25}
+  .menu-btn{display:block}.content{padding:20px 16px}header.top{padding:12px 16px}
+  .g2,.g3,.g4{grid-template-columns:1fr!important}.quick.g4{grid-template-columns:repeat(2,1fr)!important}.hello{display:none}.lvl{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ SÍMBOLOS SVG ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3C783"/><stop offset="1" stop-color="#9a7a3a"/></linearGradient>
+  </defs>
+  <symbol id="crest" viewBox="0 0 100 120">
+    <path d="M50 4 L92 18 V58 C92 86 72 106 50 116 C28 106 8 86 8 58 V18 Z" fill="#101827" stroke="url(#gg)" stroke-width="3"/>
+    <path d="M50 10 L86 22 V58 C86 82 69 100 50 109 C31 100 14 82 14 58 V22 Z" fill="none" stroke="#C5A15A" stroke-width=".8" opacity=".6"/>
+    <!-- coroa -->
+    <path d="M30 34 L36 20 L43 30 L50 16 L57 30 L64 20 L70 34 Z" fill="url(#gg)" stroke="#8a6d34" stroke-width=".8"/>
+    <rect x="30" y="34" width="40" height="4" fill="url(#gg)"/>
+    <circle cx="36" cy="20" r="1.8" fill="#E8DFC9"/><circle cx="50" cy="16" r="2" fill="#E8DFC9"/><circle cx="64" cy="20" r="1.8" fill="#E8DFC9"/>
+    <!-- d20 -->
+    <g transform="translate(50 62)">
+      <polygon points="0,-17 15,-8.5 15,8.5 0,17 -15,8.5 -15,-8.5" fill="#18253A" stroke="url(#gg)" stroke-width="1.8"/>
+      <polygon points="0,-8 7,4 -7,4" fill="none" stroke="#E3C783" stroke-width="1.2"/>
+      <path d="M0,-17 L0,-8 M15,-8.5 L7,4 M15,8.5 L7,4 M0,17 L-0 ,10 M-15,8.5 L-7,4 M-15,-8.5 L-7,4 M-7,4 L7,4" stroke="#E3C783" stroke-width=".8" fill="none"/>
+    </g>
+    <!-- livro aberto -->
+    <path d="M18 92 C30 86 43 87 50 93 C57 87 70 86 82 92 V100 C70 94 57 95 50 101 C43 95 30 94 18 100 Z" fill="#E8DFC9" stroke="#C5A15A" stroke-width="1.2"/>
+    <path d="M50 93 V101" stroke="#8a6d34" stroke-width="1"/>
+  </symbol>
+  <symbol id="orn" viewBox="0 0 240 14"><path d="M0 7 H96 M144 7 H240" stroke="#C5A15A" stroke-width="1" opacity=".6"/><path d="M120 1 L127 7 L120 13 L113 7 Z" fill="#C5A15A"/><circle cx="104" cy="7" r="2" fill="#C5A15A"/><circle cx="136" cy="7" r="2" fill="#C5A15A"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 012 2v13a3 3 0 01-3 3H8a3 3 0 01-3-3V5a2 2 0 011-1.7M9 8h7M9 12h7M9 16h4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5c3-1.5 6-1.5 8 .5 2-2 5-2 8-.5v14c-3-1.5-6-1.5-8 .5-2-2-5-2-8-.5z M12 5.5V19.5"/></symbol>
+  <symbol id="i-desk" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4M7 9h10M7 12h6"/></symbol>
+  <symbol id="i-lib" viewBox="0 0 24 24"><path d="M4 20V6M9 20V4M14 20V6M19 20l-3-14M3 20h18"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M8 15h8"/></symbol>
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14 4l6-1-1 6-9 9-3-3zM6 15l-3 3 3 3 3-3M9 12l3 3"/></symbol>
+  <symbol id="i-anvil" viewBox="0 0 24 24"><path d="M3 8h13a4 4 0 01-4 4v3h4v3H8v-3h3v-3a6 6 0 01-8-4zM16 8l5-1"/></symbol>
+  <symbol id="i-seal" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M8.5 15L7 22l5-3 5 3-1.5-7M10 10l1.5 1.5L14.5 8"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 18l-1-11 5 4 5-7 5 7 5-4-1 11zM4 21h16"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></symbol>
+  <symbol id="i-castle" viewBox="0 0 24 24"><path d="M3 21V7h3v2h2V7h2v2h4V7h2v2h2V7h3v14zM10 21v-5a2 2 0 014 0v5"/></symbol>
+</svg>
+
+<!-- ============ LOGIN ============ -->
+<section id="login" class="hidden">
+  <div class="login-box">
+    <svg width="96" height="115"><use href="#crest"/></svg>
+    <h1>ACADEMIA DE MESTRES</h1>
+    <p class="muted" style="letter-spacing:.2em;text-transform:uppercase;font-size:11px;margin-top:4px">Formação de Mestres de Jogo · D&amp;D 5.5e</p>
+    <div class="card">
+      <form id="enter-form" novalidate>
+        <label for="e-name">Seu nome (opcional)</label>
+        <input id="e-name" autocomplete="name" placeholder="Como devemos chamá-lo?" maxlength="40">
+        <button class="btn" type="submit" style="width:100%;justify-content:center;margin-top:16px" id="enter-btn">Entrar na Academia →</button>
+      </form>
+      <div id="sb-box" class="hidden">
+        <div class="divider" style="margin:18px 0 6px"><span class="muted">ou entre com sua conta</span></div>
+        <form id="auth-form" novalidate>
+          <label for="a-mail">E-mail</label><input id="a-mail" type="email" autocomplete="email" placeholder="voce@exemplo.com">
+          <label for="a-pass">Senha</label><input id="a-pass" type="password" autocomplete="current-password" placeholder="mínimo 6 caracteres">
+          <div class="err" id="a-err" role="alert"></div>
+          <button class="btn ghost" style="width:100%;justify-content:center;margin-top:8px" id="a-submit">Entrar com e-mail</button>
+        </form>
+      </div>
+      <p class="muted" style="margin-top:14px;font-size:12px" id="login-note"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hidden">
+  <aside id="side">
+    <div class="brand"><svg width="44" height="53"><use href="#crest"/></svg><div><b>ACADEMIA<br>DE MESTRES</b><small>D&amp;D 5.5e</small></div></div>
+    <svg class="orn" viewBox="0 0 240 14"><use href="#orn"/></svg>
+    <nav id="nav" aria-label="Navegação principal"></nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+    <header class="top">
+      <button class="menu-btn" id="menu-btn" aria-label="Abrir menu">☰</button>
+      <div class="hello" id="hello"></div>
+      <div class="grow"></div>
+      <span class="pill demo hidden" id="mode-pill"></span>
+      <span class="lvl" id="lvl"></span>
+      <button class="icon-btn" id="bell" aria-label="Notificações"><svg><use href="#i-bell"/></svg></button>
+      <div class="avatar" id="avatar" title="Meu perfil" role="button" tabindex="0"></div>
+    </header>
+    <div class="content" id="view"></div>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+<div id="modal" class="hidden"></div>
+
+<script>
+/* =====================================================================
+   ACADEMIA DE MESTRES — v0.1 (Fase 1 Fundação + Fase 2 Ensino parcial)
+   Arquivo único, sem build. Módulos: Config · Store · Auth · UI · Páginas
+   ===================================================================== */
+'use strict';
+
+/* ---------- utilidades ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const ico = n => `<svg><use href="#i-${n}"/></svg>`;
+const fmtDate = d => d ? new Date(d).toLocaleDateString('pt-BR') : '—';
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2600)}
+function confirmModal(title, text, onOk, okLabel='Confirmar'){
+  const m=$('#modal');m.classList.remove('hidden');
+  m.innerHTML=`<div class="box" role="dialog" aria-modal="true"><h3>${esc(title)}</h3><p class="muted" style="margin:10px 0 20px">${esc(text)}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="m-no">Cancelar</button><button class="btn danger" id="m-ok">${esc(okLabel)}</button></div></div>`;
+  $('#m-no').onclick=()=>m.classList.add('hidden');
+  $('#m-ok').onclick=()=>{m.classList.add('hidden');onOk()};
+}
+
+/* ---------- CONFIG (Supabase opcional) ---------- */
+const Config = {
+  get(){try{return JSON.parse(localStorage.getItem('am_cfg')||'{}')}catch{return{}}},
+  set(c){localStorage.setItem('am_cfg',JSON.stringify(c))},
+  ok(){const c=this.get();return !!(c.url&&c.key)}
+};
+
+/* ---------- ESTRUTURA CURRICULAR (definida pelo projeto) ---------- */
+const CURRICULO = {
+  curso:{titulo:'Formação Completa em D&D 5.5e — Mestre de Jogo',versao:'D&D 5.5e (revisão 2024 da 5ª edição)'},
+  etapas:[
+    {t:'Fundamentos e Domínio das Regras',d:['Arquitetura do D&D 5.5e','Domínio das regras fundamentais','Mecânicas de personagens','Sistema de combate e magia']},
+    {t:'A Arte de Conduzir uma Mesa',d:['Condução de sessões','Interpretação e criação de NPCs','Improvisação','Interação social e dinâmica de grupo']},
+    {t:'Design de Aventuras e Mundos',d:['Worldbuilding','Storytelling e narrativa','Criação de aventuras','Construção de campanhas']},
+    {t:'Engenharia de Encontros e Desafios',d:['Design de encontros','Monstros e criaturas','Exploração e desafios','Chefes e confrontos especiais']},
+    {t:'Maestria Avançada',d:['Direção narrativa avançada','Arbitragem avançada','Ferramentas profissionais de mestragem','Direção completa de campanhas']}
+  ]
+};
+const NIVEIS = [{n:'Aprendiz',min:0},{n:'Iniciante',min:2},{n:'Intermediário',min:6},{n:'Avançado',min:12},{n:'Mestre Especialista',min:20}];
+const CONQUISTAS = [
+  {id:'primeira',t:'Primeira Página',d:'Conclua sua primeira aula.',ok:s=>s.aulasConcluidas>=1},
+  {id:'cinco',t:'Estudante Dedicado',d:'Conclua 5 aulas.',ok:s=>s.aulasConcluidas>=5},
+  {id:'vinte',t:'Rato de Biblioteca',d:'Conclua 20 aulas.',ok:s=>s.aulasConcluidas>=20},
+  {id:'disc',t:'Disciplina Concluída',d:'Conclua todas as aulas de uma disciplina.',ok:s=>s.discConcluidas>=1}
+];
+const XP_AULA = 50;
+
+/* ===== CONTEÚDO DIDÁTICO — ETAPA I (texto original da Academia; regras resumidas e explicadas com palavras próprias) =====
+   Referência obrigatória para conferência: Livro do Jogador, Guia do Mestre e Manual dos Monstros (edições 2024). */
+const DISC_INFO = {
+  d1:{apresentacao:'Esta disciplina mostra como o D&D 5.5e é construído: quais livros existem, qual é o papel do Mestre, como uma sessão funciona e quais são os três pilares do jogo. É a base para tudo o que vem depois.',
+      objetivos:'- Distinguir a função de cada livro-base\n- Explicar o ciclo de jogo (descrever, decidir, resolver)\n- Reconhecer os três pilares: exploração, interação social e combate'},
+  d2:{apresentacao:'Aqui você domina o mecanismo central do sistema, o Teste de d20, além de perícias, dificuldades, Inspiração Heroica e descansos. Quem entende bem esta disciplina arbitra com rapidez e segurança.',
+      objetivos:'- Resolver testes de atributo, salvaguardas e ataques\n- Definir Classes de Dificuldade coerentes\n- Aplicar vantagem, desvantagem, bônus de proficiência e descansos'},
+  d3:{apresentacao:'Entender como um personagem é montado permite ajudar jogadores na criação e prever o que eles conseguem fazer. Você verá classe, origem, espécie, atributos, pontos de vida, defesa e evolução de nível.',
+      objetivos:'- Guiar um jogador pelas etapas de criação de personagem\n- Calcular pontos de vida, Classe de Armadura e bônus de proficiência\n- Aplicar tipos de dano, resistências e pontos de vida temporários'},
+  d4:{apresentacao:'O combate é onde as regras mais aparecem. Esta disciplina explica a estrutura de uma batalha, as ações disponíveis, ataques, dano, condições, queda a 0 PV e magia, e termina com técnicas práticas para conduzir o combate com fluidez.',
+      objetivos:'- Conduzir a sequência completa de um combate\n- Resolver ataques, cobertura, ataques de oportunidade e dano\n- Aplicar condições, salvaguardas contra a morte e concentração\n- Manter o ritmo e a clareza durante a cena'}
+};
+
+const AULAS_BASE = [
+{id:'seed-a01',disc:'d1',ordem:1,dur:30,titulo:'O que é o D&D 5.5e e qual é o papel do Mestre',
+objetivos:'- Identificar os três livros-base e para que servem\n- Descrever as responsabilidades do Mestre\n- Entender a regra de ouro: a mesa decide',
+conteudo:`## Teoria
+
+### O que é o D&D 5.5e
+Dungeons & Dragons é um jogo de interpretação em que um grupo constrói uma história junto. Cada jogador controla um personagem; uma pessoa, o **Mestre de Jogo** (também chamado Dungeon Master ou DM), descreve o mundo, interpreta todos os outros habitantes e decide o que acontece quando o resultado é incerto.
+
+O "5.5e" é o nome informal da revisão de 2024 da quinta edição. Ela mantém a estrutura da 5ª edição, mas reorganiza e atualiza regras de criação de personagem, ações, condições, monstros e orientação ao Mestre. Boa parte do material da edição anterior ainda funciona, porém existem diferenças. Por isso, ao discutir regras, sempre se pergunta: "isto vale para a revisão de 2024?"
+
+### Os três livros-base
+
+| Livro | Para quem | O que contém |
+|---|---|---|
+| Livro do Jogador | Todos | Criação de personagem, classes, espécies, origens, talentos, magias, regras de jogo e glossário de condições |
+| Guia do Mestre | Mestre | Como conduzir sessões, construir encontros, criar mundos e aventuras, itens mágicos, regras opcionais |
+| Manual dos Monstros | Mestre | Fichas de criaturas (estatísticas), com ações, defesas e nível de desafio |
+
+> **Atenção:** os títulos das edições em português podem variar um pouco. Esta plataforma cita o conteúdo pelo nome de função (livro de jogadores, guia do mestre, manual de monstros).
+
+### O papel do Mestre
+O Mestre tem cinco funções principais:
+- **Narrador:** descreve lugares, sons, cheiros e acontecimentos.
+- **Intérprete:** dá voz a comerciantes, vilões, aliados e monstros.
+- **Árbitro:** interpreta as regras e decide quando uma rolagem é necessária.
+- **Arquiteto:** prepara aventuras, mapas, conflitos e consequências.
+- **Facilitador:** garante que todos se divirtam e tenham espaço para agir.
+
+### A regra de ouro
+O livro é uma ferramenta, não um tribunal. Quando a regra não cobre uma situação, o Mestre toma uma decisão rápida e justa e segue o jogo. Depois da sessão, pode revisar a decisão com calma. Isso se chama **julgamento** (ruling) e é uma das habilidades mais importantes da maestria.
+
+### Regras específicas vencem as gerais
+Uma regra geral diz como algo normalmente funciona; uma característica de classe, magia ou monstro pode abrir uma exceção. Quando houver conflito, vale a regra mais específica. Outra convenção útil: quando um cálculo resulta em fração, arredonda-se para baixo, salvo indicação contrária.
+
+## Exemplos
+
+> **Exemplo 1:** a jogadora pergunta se pode se pendurar no lustre para atacar. O livro não descreve "lustres". O Mestre decide: um teste de Força (Atletismo) para alcançar o lustre; se passar, ganha vantagem no ataque. Rápido, justo, coerente.
+
+> **Exemplo 2 (regra específica):** a regra geral diz que só se pode usar uma ação por turno. Uma característica de classe diz que, por 1 minuto, o personagem ganha uma ação extra. A característica vence.
+
+## Exercícios
+
+1. Cite as cinco funções do Mestre e dê um exemplo de situação para cada uma.
+2. Um jogador pergunta se pode "usar a corda para fazer uma ponte improvisada". Que decisão rápida você tomaria? Que teste pediria?
+3. Explique, com suas palavras, por que "regra específica vence regra geral".
+
+## Gabarito comentado
+
+1. Narrador (descrever a taverna), intérprete (voz do estalajadeiro), árbitro (decidir se o salto exige teste), arquiteto (preparar o mapa da masmorra), facilitador (dar a vez a quem está calado).
+2. Resposta aberta; uma boa decisão define um teste plausível (por exemplo, Destreza ou Força) com uma consequência clara em caso de falha.
+3. Porque a exceção descreve exatamente a situação em que ela se aplica; seguir a regra geral anularia o propósito da característica.
+
+## Revisão
+
+- O Mestre narra, interpreta, arbitra, prepara e facilita.
+- Três livros-base: jogador, mestre, monstros.
+- Em dúvida: decida rápido, justifique em uma frase, revise depois.
+- Regra específica vence regra geral; arredonda-se para baixo.`},
+
+{id:'seed-a02',disc:'d1',ordem:2,dur:30,titulo:'O ciclo de jogo e os três pilares da aventura',
+objetivos:'- Aplicar o ciclo descrever, decidir, resolver\n- Distinguir exploração, interação social e combate\n- Decidir quando pedir uma rolagem',
+conteudo:`## Teoria
+
+### O ciclo básico
+Praticamente toda a sessão repete três passos:
+
+:::
+1. O MESTRE DESCREVE  ->  2. OS JOGADORES DECLARAM  ->  3. O MESTRE RESOLVE
+   o cenário e a             o que seus personagens        a ação, narra o resultado
+   situação                  tentam fazer                  e volta ao passo 1
+:::
+
+Dominar esse ciclo é dominar o ritmo da mesa. Descrições claras geram decisões melhores; resoluções rápidas mantêm a energia alta.
+
+### Os três pilares
+O jogo se divide em três tipos de cena, e uma boa sessão costuma misturá-los:
+
+**1. Exploração.** Viajar, investigar, atravessar masmorras, procurar pistas, superar armadilhas. O foco é descobrir e escolher caminhos.
+
+**2. Interação social.** Negociar, mentir, persuadir, interrogar, formar alianças. O foco é conversar e entender as motivações de quem está do outro lado.
+
+**3. Combate.** Conflito físico ou mágico em turnos estruturados. O foco é tática, riscos e recursos.
+
+### Quando pedir uma rolagem
+Uma rolagem existe para resolver **incerteza com consequência**. Use este filtro:
+- A ação pode falhar de forma plausível?
+- A falha tem um custo interessante (tempo, dano, alerta, perda de oportunidade)?
+- Se a resposta for "não" para qualquer uma, apenas narre o resultado e siga em frente.
+
+Evite pedir testes para tarefas triviais ("abrir uma porta destrancada") ou para coisas que o personagem simplesmente não consegue por ser impossível.
+
+### Falhar para frente
+Em vez de "você falha e nada acontece", faça a falha mudar a situação: o ladrão abre a fechadura, mas o barulho atrai um guarda. A história avança nos dois resultados.
+
+### Descrever com os sentidos
+Boas descrições usam três a quatro detalhes concretos e terminam com a pergunta "o que vocês fazem?". Exemplo: não diga "a sala é suja"; diga "o chão é coberto de palha úmida, há um cheiro azedo de vinho velho, e uma vela quase no fim treme sobre a mesa".
+
+## Exemplos
+
+> **Cena de exploração:** o grupo chega a um corredor com ladrilhos desgastados. O Mestre descreve, os jogadores declaram que um personagem anda na frente testando o chão. O Mestre pede Sabedoria (Percepção): o resultado alto revela um ladrilho solto; um resultado baixo o faz pisar nele, e uma flecha dispara.
+
+> **Cena social:** a bardo tenta convencer o guarda a deixar o grupo entrar fora de hora. O Mestre decide que o guarda é neutro e tem uma regra rígida. Pede Carisma (Persuasão) contra uma dificuldade alta, mas oferece uma saída: se o grupo subornar o capitão, o guarda cede.
+
+## Exercícios
+
+1. Reescreva a frase "vocês entram numa caverna escura" usando três sentidos e terminando com uma pergunta aos jogadores.
+2. Para cada situação, diga se pediria rolagem: (a) abrir uma porta destrancada; (b) saltar um abismo de 4,5 m com corrida; (c) perguntar o preço de uma poção ao vendedor amistoso.
+3. Dê um exemplo de "falha que avança a história" para um teste de Furtividade.
+
+## Gabarito comentado
+
+1. Exemplo: "A caverna exala um frio úmido, ouve-se pingar água ao fundo e as paredes brilham de leve com um musgo azulado. O que vocês fazem?"
+2. (a) Não; não há incerteza. (b) Sim; há risco real de queda. (c) Não; é só informação, a menos que haja tensão no pedido.
+3. O personagem não é visto de imediato, mas pisa em cascalho; os guardas ficam desconfiados e passam a patrulhar, em vez de simplesmente notá-lo.
+
+## Revisão
+
+- Ciclo: descrever, declarar, resolver.
+- Pilares: exploração, social e combate.
+- Rolagem = incerteza + consequência.
+- Falhar para frente mantém a história em movimento.`},
+
+{id:'seed-a03',disc:'d2',ordem:1,dur:30,titulo:'O Teste de d20: atributos, proficiência e Classe de Dificuldade',
+objetivos:'- Calcular modificadores e bônus de proficiência\n- Resolver testes de atributo, salvaguardas e ataques\n- Aplicar vantagem e desvantagem corretamente',
+conteudo:`## Teoria
+
+### A regra central
+Quase tudo no D&D é resolvido com o **Teste de d20**:
+
+:::
+d20  +  modificador de atributo  +  bônus de proficiência (se houver)
+                      >=  número-alvo (CD ou CA)  ->  SUCESSO
+:::
+
+Existem três tipos de teste de d20:
+- **Teste de atributo:** resolve tarefas (escalar, convencer, procurar).
+- **Salvaguarda (teste de resistência):** o personagem tenta evitar um efeito (uma bola de fogo, um veneno).
+- **Jogada de ataque:** o resultado é comparado à **Classe de Armadura (CA)** do alvo.
+
+Nos dois primeiros, o alvo é uma **Classe de Dificuldade (CD)** definida pelo Mestre ou por um efeito.
+
+### Os seis atributos e o modificador
+Força, Destreza, Constituição, Inteligência, Sabedoria e Carisma. O modificador sai da pontuação:
+
+| Pontuação | 8-9 | 10-11 | 12-13 | 14-15 | 16-17 | 18-19 |
+|---|---|---|---|---|---|---|
+| Modificador | -1 | 0 | +1 | +2 | +3 | +4 |
+
+(Fórmula: pontuação menos 10, dividido por 2, arredondado para baixo.)
+
+### Bônus de proficiência
+Representa o treino do personagem. Aumenta com o nível: **+2** (níveis 1 a 4), **+3** (5 a 8), **+4** (9 a 12), **+5** (13 a 16), **+6** (17 a 20). Só se soma quando o personagem é proficiente na perícia, salvaguarda, arma ou ferramenta usada.
+
+### Classes de Dificuldade de referência
+
+| Tarefa | CD |
+|---|---|
+| Muito fácil | 5 |
+| Fácil | 10 |
+| Média | 15 |
+| Difícil | 20 |
+| Muito difícil | 25 |
+| Quase impossível | 30 |
+
+Dica de mestre: comece pela CD 15 e ajuste. Se um personagem de nível baixo consegue "quase sempre", a tarefa foi fácil demais; se quase ninguém consegue, foi difícil demais.
+
+### Vantagem e desvantagem
+Role **dois d20**: com **vantagem**, fica-se com o maior; com **desvantagem**, com o menor. Regras essenciais:
+- Várias fontes de vantagem não se acumulam; continua sendo apenas dois dados.
+- Se há vantagem e desvantagem ao mesmo tempo, elas se cancelam e rola-se um dado só, não importa quantas de cada.
+- A ação **Ajudar** e muitas características concedem vantagem.
+
+### 20 e 1 naturais
+Em jogadas de **ataque**, um 20 natural acerta automaticamente (e é um acerto crítico) e um 1 natural erra. Em testes de atributo e salvaguardas, 20 ou 1 não garantem sucesso ou falha por si só; compare ao número-alvo como de costume.
+
+### Testes passivos, em grupo e disputados
+- **Valor passivo:** 10 + os mesmos modificadores do teste (e +5 com vantagem, -5 com desvantagem). Útil para Percepção Passiva, para o Mestre saber se alguém nota algo sem pedir rolagem.
+- **Teste em grupo:** todos rolam; se pelo menos metade passar, o grupo passa (bom para furtividade coletiva).
+- **Disputa:** duas criaturas rolam testes opostos; o maior resultado vence, e em empate nada muda.
+
+## Exemplos
+
+> Uma ladina com Destreza 16 (+3), proficiente em Furtividade (+2 no nível 1) tenta passar despercebida. Rolagem: d20 + 3 + 2. O guarda tem Percepção Passiva 12. O Mestre usa 12 como CD: a ladina precisa de 12 ou mais, ou seja, um 7 no dado.
+
+> Um mago tenta se esquivar de uma bola de fogo com CD 14. Salvaguarda de Destreza: d20 + mod. de Destreza (+2) = precisa de 12 no dado. Proficiência não entra aqui porque magos não são proficientes em salvaguardas de Destreza.
+
+## Exercícios
+
+1. Qual é o modificador de uma pontuação 17? E de 7?
+2. Um guerreiro de nível 5 (Força 18) ataca com uma espada na qual é proficiente. Qual é o bônus de ataque? Se a CA do alvo é 16, qual o número mínimo no dado?
+3. Um personagem tem vantagem por estar escondido e desvantagem por estar com a visão prejudicada. Quantos dados rola?
+4. Defina a CD de: forçar uma porta de madeira comum; decifrar um grimório em idioma antigo e cifrado.
+
+## Gabarito comentado
+
+1. 17 dá +3; 7 dá -2.
+2. +4 (Força) +3 (proficiência no nível 5) = +7. Precisa de 16 ou mais no total; 16 menos 7 = 9 no dado (mínimo 9). Lembre-se: um 20 natural sempre acerta.
+3. Um dado; vantagem e desvantagem se cancelam.
+4. Sugestões: porta comum, CD 10 a 15 (Força); grimório cifrado, CD 20 (Inteligência). Justificativa vale mais que o número exato.
+
+## Revisão
+
+- d20 + modificador + proficiência contra CD ou CA.
+- Proficiência: +2, +3, +4, +5, +6 conforme o nível.
+- Vantagem e desvantagem não acumulam e se cancelam.
+- 20 e 1 naturais só valem automaticamente em ataques.`},
+
+{id:'seed-a04',disc:'d2',ordem:2,dur:30,titulo:'Perícias, Inspiração Heroica e descansos',
+objetivos:'- Relacionar perícias aos atributos\n- Usar a Inspiração Heroica como recompensa\n- Aplicar descanso curto e longo',
+conteudo:`## Teoria
+
+### Perícias e atributos
+Uma **perícia** é um treinamento específico ligado a um atributo. Um personagem proficiente soma o bônus de proficiência ao teste daquela perícia.
+
+| Atributo | Perícias |
+|---|---|
+| Força | Atletismo |
+| Destreza | Acrobacia, Furtividade, Prestidigitação |
+| Constituição | (nenhuma; usada em salvaguardas e concentração) |
+| Inteligência | Arcanismo, História, Investigação, Natureza, Religião |
+| Sabedoria | Lidar com Animais, Intuição, Medicina, Percepção, Sobrevivência |
+| Carisma | Atuação, Enganação, Intimidação, Persuasão |
+
+São 18 perícias. Em vez de pedir "um teste de Persuasão", experimente pedir "um teste de Carisma" e deixar a perícia relevante entrar se o jogador justificar. Isso incentiva descrever a ação. Também é possível combinar atributo e perícia de formas incomuns, como Força (Intimidação) para um gigante que esmaga uma mesa.
+
+### Ferramentas
+Proficiência em ferramentas (de ladrão, de ferreiro, de cartógrafo, instrumentos etc.) funciona como uma perícia: quando a tarefa envolve a ferramenta, soma-se a proficiência. O Mestre decide qual atributo se aplica.
+
+### Inspiração Heroica
+É uma recompensa narrativa. Quando o Mestre a concede por uma atitude memorável, o jogador pode, mais tarde, **rolar novamente um dado** e ficar com o novo resultado. Alguns traços de espécie também a concedem. Tenha em mente:
+- Um personagem só a tem ou não a tem; não acumula.
+- Conceda por heroísmo, criatividade ou interpretação fiel ao personagem, não por "cumprir tarefas".
+- Usada com sabedoria, ela mantém a tensão e premia a boa narrativa.
+
+### Descansos
+Recuperar-se é parte do ritmo da aventura.
+
+**Descanso curto:** pelo menos 1 hora de atividade leve. O personagem pode gastar **Dados de Vida** para recuperar pontos de vida (rola o dado e soma o modificador de Constituição). Algumas características se renovam.
+
+**Descanso longo:** pelo menos 8 horas, com a maior parte dedicada ao sono e o restante a atividades leves. Recupera todos os pontos de vida, parte dos Dados de Vida gastos e a maioria das características. Só se beneficia de um por período de 24 horas e é preciso começar com ao menos 1 PV. (Confira os números exatos no Livro do Jogador.)
+
+> **Sugestão (não é regra oficial):** se sua campanha é de sobrevivência, torne o descanso longo mais difícil em territórios hostis, exigindo vigias, abrigo ou suprimentos.
+
+### Descansos como ferramenta de ritmo
+O número de encontros entre descansos define a pressão sobre os recursos. Poucos encontros por descanso deixam o grupo poderoso; muitos fazem recursos (magias, habilidades) se esgotarem. Controle isso conscientemente.
+
+## Exemplos
+
+> O grupo está em uma masmorra. Depois de dois combates, o clérigo sugere descansar. O Mestre pergunta onde: o grupo bloqueia uma porta, e a tensão do corredor vazio ressoa. Descansam por 1 hora; o guerreiro gasta dois Dados de Vida. Ninguém é perturbado; o Mestre faz uma rolagem de encontro aleatório em segredo e nada acontece.
+
+## Exercícios
+
+1. Atribua um atributo a cada ação: atravessar a nado um rio forte; perceber um golpe de adaga vindo por trás; convencer um mercador a baixar o preço; lembrar a história de um reino extinto.
+2. Descreva uma ação de um jogador que mereceria Inspiração Heroica, e uma que não mereceria.
+3. Um grupo luta sem parar por 6 combates seguidos num dia. Que problemas de equilíbrio isso causa?
+
+## Gabarito comentado
+
+1. Força (Atletismo); Sabedoria (Percepção); Carisma (Persuasão); Inteligência (História).
+2. Merece: sacrificar uma vantagem tática por uma escolha fiel ao personagem. Não merece: apenas rolar bem ou fazer algo que o grupo já esperava.
+3. Os conjurados ficam sem espaços de magia, as características de descanso curto/longo se esgotam, os jogadores jogam de forma mais defensiva; o Mestre deve oferecer pontos de descanso ou reduzir a dificuldade.
+
+## Revisão
+
+- 18 perícias distribuídas em cinco atributos (Constituição não tem perícia própria).
+- Inspiração Heroica permite rolar novamente um dado.
+- Descanso curto: 1 hora; longo: 8 horas.
+- O ritmo de descansos controla a tensão da campanha.`},
+
+{id:'seed-a05',disc:'d3',ordem:1,dur:30,titulo:'Criação de personagem: classe, origem, espécie e atributos',
+objetivos:'- Seguir a sequência de criação de personagem\n- Explicar o papel de origem e espécie\n- Ajudar um jogador a distribuir atributos',
+conteudo:`## Teoria
+
+### A ordem recomendada
+Na revisão de 2024, o processo é, em linhas gerais:
+
+:::
+1. Escolher a CLASSE
+2. Definir a ORIGEM  (antecedente + espécie + idiomas)
+3. Determinar os ATRIBUTOS
+4. Escolher o ALINHAMENTO (opcional) e os detalhes
+5. Anotar equipamento, PV, CA e demais números
+:::
+
+### Classes
+Existem 12 classes: Bárbaro, Bardo, Bruxo, Clérigo, Druida, Feiticeiro, Guardião, Guerreiro, Ladino, Mago, Monge e Paladino. A classe define o que o personagem faz de melhor: combate, magia, apoio, exploração. Muitas ganham uma **subclasse** em um nível mais alto.
+
+### Origem
+A origem tem três elementos:
+
+**Antecedente (background):** a vida do personagem antes da aventura. Fornece duas perícias, uma proficiência em ferramenta, equipamento inicial, um **talento de origem** e aumentos de atributo (um +2 e um +1, ou três +1, escolhidos entre três atributos listados). Exemplos: Acólito, Artesão, Charlatão, Criminoso, Artista, Fazendeiro, Guarda, Guia, Eremita, Mercador, Nobre, Sábio, Marinheiro, Escriba, Soldado e Viajante.
+
+**Espécie:** substitui a antiga ideia de "raça". Concede traços como visão no escuro, velocidade, resistências ou pequenas magias. Exemplos: Aasimar, Draconato, Anão, Elfo, Gnomo, Golias, Halfling, Humano, Orc e Tiefling. Em 2024, as espécies não aumentam atributos.
+
+**Idiomas:** o Comum e mais dois à escolha, segundo o livro.
+
+### Atributos
+Três métodos comuns:
+- **Conjunto padrão:** 15, 14, 13, 12, 10, 8 distribuídos livremente.
+- **Compra de pontos:** 27 pontos para "comprar" valores entre 8 e 15.
+- **Rolagem:** 4d6, descartando o menor dado, seis vezes (mais aleatório, pode gerar desigualdade entre jogadores).
+
+Depois de distribuir, aplica-se o aumento do antecedente. Priorize o atributo principal da classe e a Constituição (pontos de vida).
+
+### Papel do Mestre na criação
+- Faça uma **Sessão Zero**: explique o tom da campanha, quais livros são permitidos e quais limites o grupo quer respeitar.
+- Ajude jogadores novos: pergunte o que querem fazer, não o que querem ser.
+- Garanta que os personagens tenham motivos para ficar juntos e ganchos com o mundo.
+
+## Exemplos
+
+> Um jogador quer ser "um tipo de cavaleiro honrado". O Mestre sugere Paladino ou Guerreiro, com antecedente de Nobre ou Soldado. A espécie é Humano. Ele usa conjunto padrão: Força 15, Carisma 14, Constituição 13, e assim por diante. O Mestre pergunta: "Quem ele jurou proteger?" e já ganha um gancho de aventura.
+
+## Exercícios
+
+1. Liste os cinco passos de criação e o que cada um define.
+2. Distribua o conjunto padrão para um Mago que quer ser durão para a Constituição. Justifique.
+3. Escreva três perguntas de Sessão Zero que ajudem a alinhar expectativas.
+
+## Gabarito comentado
+
+1. Classe (o que faz), origem (de onde vem), atributos (como é), detalhes (quem é), números (como joga).
+2. Inteligência 15, Constituição 14, Destreza 13, Sabedoria 12, Carisma 10, Força 8; o mago depende de Inteligência para magias e de Constituição para concentração e vida.
+3. Ex.: "Qual o nível de violência aceitável?"; "Preferem mistério, combate ou política?"; "Há temas que queremos evitar?"
+
+## Revisão
+
+- Classe, origem, atributos, detalhes e números.
+- Origem = antecedente + espécie + idiomas.
+- Espécies não aumentam atributos; antecedentes sim.
+- Sessão Zero alinha expectativas antes de começar.`},
+
+{id:'seed-a06',disc:'d3',ordem:2,dur:30,titulo:'Pontos de vida, defesa, tipos de dano e evolução',
+objetivos:'- Calcular PV e CA\n- Aplicar resistência, vulnerabilidade e pontos de vida temporários\n- Entender níveis e a progressão de XP',
+conteudo:`## Teoria
+
+### Pontos de vida (PV)
+Os PV medem a capacidade de aguentar dano e continuar lutando. No nível 1, o personagem tem o **valor máximo do Dado de Vida da classe + modificador de Constituição**. Em cada nível seguinte, ele pode rolar o Dado de Vida ou usar o valor médio fixo, e soma o mod. de Constituição.
+
+Quando o dano reduz os PV a 0, o personagem cai (veja a aula de condições). Os PV nunca ultrapassam o máximo, a não ser que o efeito diga claramente.
+
+### Pontos de vida temporários
+Funcionam como um "escudo": o dano os consome primeiro. **Não se acumulam**: ao receber novos PV temporários, o jogador escolhe ficar com o valor antigo ou o novo. Não são recuperados por cura e desaparecem num descanso longo.
+
+### Classe de Armadura (CA)
+Determina quão difícil é acertar o personagem. Sem armadura, a CA é 10 + mod. de Destreza (algumas classes têm fórmulas próprias). Armaduras leves somam Destreza integralmente, médias limitam o bônus de Destreza, e pesadas não usam Destreza. Um escudo soma +2. Para usar uma armadura sem penalidades, é preciso ter treinamento nela.
+
+### Tipos de dano
+Há 13 tipos: ácido, concussão, cortante, perfurante, frio, fogo, energia, elétrico, necrótico, psíquico, radiante, trovão e veneno.
+
+- **Resistência:** o dano daquele tipo é **reduzido à metade** (arredondado para baixo).
+- **Vulnerabilidade:** o dano é **dobrado**.
+- **Imunidade:** o dano é ignorado.
+
+Aplicam-se primeiro bônus e penalidades fixos, depois a resistência e a vulnerabilidade. Várias resistências ao mesmo tipo contam como uma só.
+
+### Níveis e experiência
+O personagem ganha **pontos de experiência (XP)** ao derrotar ou superar desafios, e avança de nível ao atingir certos totais. As primeiras faixas são 300 XP (nível 2), 900 XP (nível 3), 2.700 XP (nível 4) e 6.500 XP (nível 5). Ao subir de nível, ganha PV, novas características de classe e, em certos níveis, aumentos de atributo ou talentos.
+
+Muitos Mestres preferem o **avanço por marcos**: os personagens sobem de nível quando concluem uma etapa importante da história. É mais simples e reduz o foco em contagem de XP.
+
+### Velocidade e tamanho
+A maioria das criaturas médias tem 9 metros (30 pés) de velocidade. O tamanho afeta espaço ocupado e regras como agarrar. Para simplificar, 1,5 m (5 pés) é um quadrado de mapa.
+
+## Exemplos
+
+> Uma guerreira nível 1 com dado de vida d10 e Constituição 14 (+2) tem 10 + 2 = 12 PV. No nível 2 pode rolar 1d10 + 2 ou assumir 6 + 2 = 8 (valor médio fixo).
+
+> Um troll está sob um ataque de fogo de 20 de dano, mas tem vulnerabilidade a fogo: leva 40. Já uma criatura com resistência a fogo levaria 10.
+
+> Um personagem com 5 PV temporários recebe 8 de dano: perde os 5 temporários e 3 PV reais.
+
+## Exercícios
+
+1. Calcule os PV no nível 1 de um mago (d6) com Constituição 12 e de um bárbaro (d12) com Constituição 16.
+2. Uma criatura com resistência a veneno sofre 17 de dano de veneno. Quanto dano toma?
+3. Quanto é a CA de um personagem sem armadura com Destreza 14 que usa escudo?
+4. Por que o avanço por marcos é útil para um Mestre iniciante?
+
+## Gabarito comentado
+
+1. Mago: 6 + 1 = 7. Bárbaro: 12 + 3 = 15.
+2. 8 (metade de 17, arredondando para baixo).
+3. 10 + 2 + 2 do escudo = 14.
+4. Reduz o trabalho de contabilidade e permite alinhar o avanço ao ritmo da história.
+
+## Revisão
+
+- PV de nível 1 = dado de vida máximo + mod. de Constituição.
+- Pontos de vida temporários não se acumulam.
+- Resistência divide por 2; vulnerabilidade dobra.
+- Níveis por XP ou por marcos.`},
+
+{id:'seed-a07',disc:'d4',ordem:1,dur:30,titulo:'A estrutura do combate: iniciativa, turnos e rodadas',
+objetivos:'- Conduzir os passos de um combate\n- Calcular iniciativa e ordem de turnos\n- Explicar o que cabe em um turno',
+conteudo:`## Teoria
+
+### Visão geral
+Combate é uma sequência estruturada em que cada criatura age por vez. A unidade de tempo é a **rodada**, que equivale a cerca de 6 segundos no mundo do jogo. Em cada rodada, todas as criaturas têm um **turno**.
+
+### Os passos de um combate
+
+:::
+1. Surpresa        -> quem foi pego desprevenido tem desvantagem na iniciativa
+2. Posições        -> o Mestre define onde cada criatura está
+3. Iniciativa      -> todos rolam; define a ordem
+4. Turnos          -> do maior para o menor valor de iniciativa
+5. Fim da rodada   -> começa nova rodada, na mesma ordem
+:::
+
+### Surpresa
+Na revisão de 2024, a surpresa não faz mais a criatura "perder o turno": quem está desprevenido rola a iniciativa com **desvantagem**. É mais simples e deixa todos participarem.
+
+### Iniciativa
+É um teste de Destreza: d20 + modificador de Destreza (mais bônus de características, se existirem). Os jogadores rolam por seus personagens; o Mestre rola pelas criaturas (pode rolar uma vez por grupo de monstros iguais para ganhar velocidade). Os resultados formam uma lista da maior à menor. Em caso de empate, o Mestre decide a ordem entre os monstros, e entre jogadores e monstros também; entre jogadores, eles combinam.
+
+### O que cabe em um turno
+Em seu turno, uma criatura pode:
+- **Mover-se** até sua velocidade (dividindo o movimento antes e depois da ação, se quiser).
+- Realizar **uma ação** (veja a próxima aula).
+- Realizar **uma ação bônus**, se alguma característica ou magia permitir.
+- Fazer **uma interação gratuita com um objeto** (sacar uma arma, abrir uma porta) como parte do movimento ou da ação.
+- Falar brevemente.
+
+Fora do turno, cada criatura tem **uma reação** por rodada (por exemplo, um ataque de oportunidade), que se renova no início do próprio turno.
+
+### Terminando o combate
+Normalmente acaba quando um lado é derrotado, foge ou se rende. Monstros inteligentes raramente lutam até a morte: considere deixá-los fugir, negociar ou pedir clemência quando perderem.
+
+### Mapa ou "teatro da mente"
+- **Com mapa:** use quadrados de 1,5 m (5 pés) e miniaturas ou fichas. Dá clareza tática e reduz discussões.
+- **Teatro da mente:** descreve-se o espaço verbalmente. É mais rápido e narrativo, mas exige descrições claras e pode gerar dúvidas de posição.
+- **Híbrido:** um esboço simples com zonas ("perto", "longe") é suficiente para muitas cenas.
+
+## Exemplos
+
+> **Iniciativa:** a anã (Destreza +0) tira 14; o ladino (+3) tira 11 + 3 = 14; o goblin (+2) tira 8 + 2 = 10. Empate entre anã e ladino: os jogadores combinam que o ladino vai primeiro. Ordem: ladino, anã, goblin.
+
+> **Surpresa:** um grupo de bandidos emboscado por jogadores atentos rola iniciativa com desvantagem. Mesmo assim, todos terão um turno na primeira rodada.
+
+## Exercícios
+
+1. Escreva os cinco passos de um combate na ordem correta.
+2. Um monstro tem +1 de iniciativa e tirou 9 no dado. Um jogador com +4 tirou 5. Quem age primeiro?
+3. Cite o que uma criatura pode fazer em um turno e o que só pode fazer fora dele.
+4. Descreva uma situação em que você usaria o teatro da mente e outra em que preferiria o mapa.
+
+## Gabarito comentado
+
+1. Surpresa, posições, iniciativa, turnos, nova rodada.
+2. O monstro tem 9 + 1 = 10 e o jogador 5 + 4 = 9; o monstro age primeiro.
+3. No turno: movimento, ação, ação bônus (se disponível), interação com objeto. Fora do turno: apenas reação (e fala breve).
+4. Exemplo: teatro da mente para uma escaramuça rápida num beco; mapa para uma batalha com muitos inimigos e terreno variado.
+
+## Revisão
+
+- Rodada = cerca de 6 segundos; todos têm um turno por rodada.
+- Iniciativa = teste de Destreza.
+- Turno: movimento + ação + ação bônus (se houver) + interação.
+- Reação: uma por rodada, usada fora do próprio turno.`},
+
+{id:'seed-a08',disc:'d4',ordem:2,dur:30,titulo:'As ações em combate e o movimento',
+objetivos:'- Enumerar e aplicar as ações padrão\n- Diferenciar ação, ação bônus e reação\n- Resolver movimento e terreno difícil',
+conteudo:`## Teoria
+
+### As ações padrão
+Todo personagem pode, em seu turno, usar uma das ações abaixo (além de outras específicas da classe):
+
+| Ação | O que faz |
+|---|---|
+| Atacar | Faz um ataque com arma ou ataque desarmado (mais ataques com Ataque Extra) |
+| Disparada (Dash) | Ganha movimento adicional igual à velocidade |
+| Desengajar | O movimento neste turno não provoca ataques de oportunidade |
+| Esquivar | Até o início do próximo turno, ataques contra você têm desvantagem (se você vir o atacante) e você tem vantagem em salvaguardas de Destreza |
+| Ajudar | Dá vantagem a um aliado em um teste de atributo ou no próximo ataque contra um alvo próximo |
+| Esconder-se | Tenta se ocultar com um teste de Destreza (Furtividade), em local adequado |
+| Influenciar | Tenta persuadir, enganar, intimidar ou acalmar uma criatura com um teste de Carisma (ou Sabedoria para animais) |
+| Magia | Conjura uma magia com tempo de conjuração de 1 ação ou usa um item mágico |
+| Preparar | Define um gatilho e uma ação; usa a reação quando o gatilho acontecer |
+| Procurar | Tenta perceber ou encontrar algo com um teste de Sabedoria |
+| Estudar | Tenta lembrar ou analisar informação com um teste de Inteligência |
+| Utilizar | Usa um objeto não mágico, como acionar uma alavanca ou beber uma poção |
+
+> **Nota:** os nomes em português podem variar entre traduções. Conferir sempre a descrição no Livro do Jogador.
+
+### Ação bônus e reação
+- **Ação bônus:** só existe quando uma característica concede (por exemplo, uma magia de cura rápida ou um ataque com a segunda arma). Máximo uma por turno.
+- **Reação:** resposta imediata a um gatilho, uma por rodada. O exemplo mais conhecido é o **ataque de oportunidade**, quando uma criatura que você vê sai do seu alcance de forma voluntária.
+
+### Movimento
+- A velocidade padrão é de 30 pés (9 m), e cada quadrado vale 5 pés.
+- **Terreno difícil:** cada pé de movimento custa 1 pé extra.
+- **Escalar, nadar e rastejar:** cada pé custa 1 pé extra (ou mais, conforme a situação).
+- **Ficar caído:** é possível rastejar; levantar-se custa metade da velocidade.
+- É possível mover-se por espaços ocupados por aliados, mas não terminar neles.
+- Passar por um inimigo exige que ele seja bem menor ou maior que você, ou um teste.
+
+### Quando a ação é "criativa"
+Se um jogador propõe algo que não está na lista, trate como uma **ação de improviso**: decida o teste adequado, a CD e as consequências. Exemplo: "Quero empurrar o barril de vinho escada abaixo para atrapalhar os bandidos." Decisão: Atletismo ou Força, CD 12; os inimigos fazem uma salvaguarda de Destreza ou ficam caídos.
+
+## Exemplos
+
+> **Desengajar vs Disparada:** a maga está cercada por dois lobos. Ela quer fugir e tem 9 m de velocidade. Se apenas se afastar, os lobos usam reação e atacam. Se usar **Desengajar**, sai sem sofrer ataques de oportunidade, mas só se move 9 m. Se usar **Disparada**, move 18 m e tem ataques de oportunidade contra si.
+
+> **Ajudar:** o ladino usa a ação Ajudar para distrair o ogro; o guerreiro tem vantagem no ataque contra ele até o próximo turno do ladino.
+
+## Exercícios
+
+1. Quais ações permitem tornar um aliado mais forte sem atacar? Explique.
+2. Um personagem com 9 m de velocidade quer cruzar 3 m de terreno difícil e depois mais 6 m de terreno livre. Consegue? Quantos metros de velocidade gasta?
+3. Descreva uma ação improvisada e como resolveria.
+
+## Gabarito comentado
+
+1. Ajudar (dá vantagem) e Preparar (coordenar ataques), além de magias de apoio via Magia.
+2. Sim; 3 m de terreno difícil custam 6 m; mais 6 m de terreno livre somam 12 m, o que excede 9 m. Não consegue chegar ao fim do percurso no mesmo turno.
+3. Resposta livre, com teste justificado e consequência clara.
+
+## Revisão
+
+- 12 ações padrão; cada turno usa uma.
+- Ação bônus depende de características; reação é uma por rodada.
+- Terreno difícil custa movimento dobrado.
+- Ação improvisada: decida teste, CD e resultado.`},
+
+{id:'seed-a09',disc:'d4',ordem:3,dur:30,titulo:'Ataques, dano, críticos, cobertura e domínio de armas',
+objetivos:'- Resolver uma jogada de ataque completa\n- Aplicar cobertura, ataque de oportunidade e críticos\n- Entender agarrar, empurrar e domínio de armas',
+conteudo:`## Teoria
+
+### Resolvendo um ataque
+
+:::
+Jogada de ataque: d20 + mod. de atributo + proficiência  >=  CA do alvo
+Se acertar -> jogada de dano: dado da arma + mod. de atributo
+:::
+
+- **Corpo a corpo** usa Força; armas com a propriedade **Acuidade** podem usar Destreza; ataques à distância normalmente usam Destreza.
+- **Ataques à distância** têm um alcance normal e um alcance longo; no alcance longo, o ataque tem desvantagem. Atacar à distância contra um inimigo a 5 pés (1,5 m) também impõe desvantagem.
+- **Alvos que você não vê** ou atacantes que você não vê alteram a vantagem: atacar quem você não vê tem desvantagem; ser atacado por alguém que não vê você dá vantagem ao atacante.
+
+### Acerto crítico
+Um **20 natural** em um ataque sempre acerta e é um **crítico**: role **todos os dados de dano duas vezes** e some os modificadores uma vez. Um 1 natural erra sempre.
+
+### Ataque desarmado
+Um ataque desarmado pode ter três efeitos à escolha do atacante: **causar dano** (golpe), **agarrar** ou **empurrar**.
+- **Agarrar:** o alvo faz uma salvaguarda de Força ou Destreza contra a CD de 8 + mod. de Força + proficiência. Se falhar, fica **agarrado** (velocidade 0 e desvantagem em ataques contra quem não é o agarrador). O alvo no máximo um tamanho maior.
+- **Empurrar:** mesma salvaguarda; se falhar, é empurrado 1,5 m ou cai no chão.
+
+### Cobertura
+Obstáculos entre atacante e alvo protegem:
+- **Meia cobertura:** +2 de CA e em salvaguardas de Destreza.
+- **Três-quartos de cobertura:** +5 de CA e em salvaguardas de Destreza.
+- **Cobertura total:** não pode ser alvo direto.
+
+### Ataque de oportunidade
+Reação usada quando uma criatura que você vê **sai voluntariamente do seu alcance**. Você faz um ataque corpo a corpo. Não ocorre se a criatura foi teleportada, empurrada, ou usou Desengajar.
+
+### Duas armas
+Quem luta com duas armas leves pode fazer um ataque adicional com ação bônus. Em geral, o dano do segundo ataque não soma o modificador de atributo, a menos que haja característica ou propriedade que permita.
+
+### Domínio de armas (Weapon Mastery)
+Novidade de 2024: certas classes (como Bárbaro, Guerreiro, Paladino, Guardião e Ladino) conhecem **propriedades de domínio** de armas específicas. Elas acrescentam efeitos extras a cada ataque. Exemplos de nomes: Atordoar (Sap), Empurrar (Push), Derrubar (Topple), Lentidão (Slow), Cortar (Cleave), Rasante (Graze), Entalhe (Nick) e Vexar (Vex). Cada uma tem texto próprio e deve ser consultada no livro; o Mestre precisa conhecer as que os jogadores escolherem.
+
+### Narrando o resultado
+Um combate fica vivo quando o Mestre descreve o resultado, não apenas o número. "Você acerta" vira "sua lâmina resvala na armadura e abre um corte no ombro dele; ele recua cambaleando".
+
+## Exemplos
+
+> **Ataque completo:** uma guerreira com Força 16 (+3), proficiência +2, ataca um orc (CA 13) com espada longa (1d8). Rolagem: 12 + 3 + 2 = 17; acerta. Dano: 1d8 (5) + 3 = 8.
+
+> **Crítico:** o ladino acerta um 20 natural com adaga (1d4) e ataque furtivo (2d6). Rola 1d4 duas vezes e 2d6 duas vezes (4 dados de 6), soma o modificador uma vez.
+
+> **Cobertura:** o arqueiro atira de trás de uma mureta. O alvo está com meia cobertura (+2 CA). A CA 13 do alvo se torna 15.
+
+## Exercícios
+
+1. Uma maga tem +5 de ataque mágico e atira numa criatura de CA 15 que está atrás de uma coluna (três-quartos de cobertura). Qual é o resultado mínimo do dado para acertar?
+2. Quando se usa ataque de oportunidade? Dê duas situações em que ele não ocorre.
+3. Explique o que acontece quando um personagem tenta agarrar um ogro (Grande) sendo Médio.
+4. Compare um acerto crítico e um acerto normal para dano 2d6+4.
+
+## Gabarito comentado
+
+1. CA efetiva 15 + 5 = 20; precisa de 20 no total, logo, 15 no dado (20 - 5).
+2. Quando um inimigo visível sai voluntariamente do alcance. Não ocorre com Desengajar ou se ele for forçado a se mover (empurrado, teleportado).
+3. Um personagem Médio pode agarrar alvo até um tamanho maior (Grande); o ogro faz a salvaguarda e, se falhar, fica agarrado.
+4. Normal: 2d6+4. Crítico: 4d6+4 (dados dobrados, modificador somado uma vez).
+
+## Revisão
+
+- Ataque: d20 + mod. + proficiência contra CA; dano com mod. de atributo.
+- Crítico: dobrar dados, somar modificador uma vez.
+- Cobertura: +2 ou +5; total impede alvo direto.
+- Ataque de oportunidade só quando alguém sai do alcance por vontade própria.`},
+
+{id:'seed-a10',disc:'d4',ordem:4,dur:30,titulo:'Condições, queda a 0 PV e salvaguardas contra a morte',
+objetivos:'- Aplicar as principais condições\n- Resolver salvaguardas contra a morte\n- Decidir quando e como os monstros caem',
+conteudo:`## Teoria
+
+### Condições
+Uma condição altera o que a criatura pode fazer. Elas ficam registradas no glossário do Livro do Jogador; o resumo abaixo serve de guia rápido (consulte o texto oficial para detalhes).
+
+| Condição | Efeito resumido |
+|---|---|
+| Cego | Não enxerga; ataques contra ele têm vantagem e os dele têm desvantagem |
+| Enfeitiçado | Não pode atacar quem o enfeitiçou; essa criatura tem vantagem em interações sociais |
+| Surdo | Não ouve; falha em testes que dependam de audição |
+| Amedrontado | Desvantagem em testes e ataques enquanto a fonte do medo estiver à vista; não se aproxima dela por vontade própria |
+| Agarrado | Velocidade 0; desvantagem em ataques contra quem não é o agarrador |
+| Incapacitado | Não age, não usa ação bônus nem reação; perde concentração |
+| Invisível | Ataques contra ele têm desvantagem e os dele têm vantagem |
+| Paralisado | Incapacitado, velocidade 0, falha automática em Força e Destreza; ataques corpo a corpo próximos são críticos |
+| Envenenado | Desvantagem em ataques e testes de atributo |
+| Caído | Ataques corpo a corpo próximos contra ele têm vantagem; à distância, desvantagem |
+| Contido | Velocidade 0; ataques contra ele têm vantagem; os dele têm desvantagem |
+| Atordoado | Incapacitado; falha em Força e Destreza; ataques têm vantagem contra ele |
+| Inconsciente | Incapacitado, caído, não percebe nada; ataques próximos são críticos |
+| Petrificado | Transformado em substância sólida; resiste a dano, não envelhece |
+| Exaustão | Acumulativa: cada nível reduz em 2 os testes de d20 e em 5 pés a velocidade; nível 6 causa a morte |
+
+### Exaustão em 2024
+A exaustão tem **níveis**. Cada nível impõe penalidade de -2 nos testes de d20 e redução de velocidade. Um descanso longo remove um nível. É uma ferramenta útil para cenas de sobrevivência e travessias duras.
+
+### Chegar a 0 pontos de vida
+Quando um personagem chega a 0 PV, ele cai **inconsciente** e começa a fazer **salvaguardas contra a morte**. Se o dano restante igualar ou superar seus PV máximos, ele morre na hora.
+
+### Salvaguardas contra a morte
+No início de cada turno do personagem a 0 PV:
+- Rola d20, sem modificadores. **10 ou mais** é um sucesso; **9 ou menos** é uma falha.
+- **3 sucessos**: estabiliza (continua inconsciente, mas não morre).
+- **3 falhas**: morre.
+- **20 natural**: recupera 1 PV e volta a agir.
+- **1 natural**: conta como **2 falhas**.
+- Receber dano a 0 PV conta como uma falha (um crítico conta como duas).
+- Receber qualquer cura traz o personagem de volta com os PV curados e zera o contador.
+
+**Estabilizar:** outra criatura pode usar um teste de Sabedoria (Medicina), CD 10, para estabilizar um aliado caído.
+
+### Derrubar sem matar
+Ao reduzir um alvo a 0 PV com um ataque corpo a corpo, o atacante pode escolher **deixá-lo inconsciente** em vez de matá-lo. Útil para capturas.
+
+### Monstros e vilões
+A maioria das criaturas morre ao chegar a 0 PV, mas o Mestre pode decidir que fogem, se rendem ou ficam inconscientes. Vilões importantes podem receber tratamento diferenciado (veja mais nas aulas de chefes).
+
+> **Sugestão (não é regra oficial):** em campanhas mais leves, você pode usar a regra "derrota narrativa" para monstros: ao chegar a 0 PV, o monstro escolhe entre morrer, fugir ou render-se, e quem decide é o Mestre pelo contexto da cena.
+
+## Exemplos
+
+> **Salvaguarda contra a morte:** um clérigo cai a 0 PV. No turno dele, tira 7 (falha), depois 14 (sucesso), depois 1 (duas falhas): são três falhas; o clérigo morre. Se um aliado tivesse curado qualquer valor após a segunda rolagem, o contador teria sido reiniciado.
+
+> **Condição:** a ladina é agarrada por um ogro e fica com velocidade 0 e desvantagem em ataques contra outros que não ele. Ela pode usar a ação para tentar escapar.
+
+## Exercícios
+
+1. Um personagem a 0 PV recebe um ataque que causa 3 de dano. Quantas falhas ele acumula? E se o ataque for um crítico?
+2. Liste três condições que tornam o alvo mais fácil de acertar e uma que o torna mais difícil.
+3. Um bandido caído tem 4 PV e o guerreiro causa 6 de dano com ataque corpo a corpo. O que o jogador pode escolher fazer?
+
+## Gabarito comentado
+
+1. Uma falha; se for crítico, duas falhas.
+2. Mais fácil: Cego, Contido, Atordoado, Paralisado, Inconsciente (ataques contra eles têm vantagem). Mais difícil: Invisível (desvantagem para o atacante).
+3. Pode matar ou deixar inconsciente (poupar a vida do bandido).
+
+## Revisão
+
+- Condições alteram ações e rolagens; consulte o glossário.
+- A 0 PV: salvaguardas contra a morte (10+ = sucesso; 3 sucessos ou 3 falhas).
+- 20 natural: 1 PV; 1 natural: 2 falhas.
+- Atacante corpo a corpo pode poupar o alvo.`},
+
+{id:'seed-a11',disc:'d4',ordem:5,dur:30,titulo:'Magia: espaços, conjuração, concentração e áreas',
+objetivos:'- Explicar espaços de magia e níveis de magia\n- Resolver concentração\n- Interpretar descrições de magias com clareza',
+conteudo:`## Teoria
+
+### Como a magia funciona
+Magias são efeitos especiais conjurados por personagens e criaturas. Cada magia tem:
+- **Nível:** 0 (truque) a 9.
+- **Escola:** abjuração, adivinhação, conjuração, encantamento, evocação, ilusão, necromancia, transmutação.
+- **Tempo de conjuração:** Ação, Ação Bônus, Reação ou mais longo.
+- **Alcance, componentes e duração.**
+
+### Espaços de magia
+Magias de nível 1 ou superior consomem um **espaço de magia** do nível correspondente (ou superior). Os espaços são recursos limitados e recuperados em descanso (a maior parte em descanso longo). **Truques** (nível 0) não gastam espaços.
+
+**Conjurar em nível superior:** gastar um espaço maior que o nível da magia pode aumentar seu efeito, se a magia permitir.
+
+### Componentes
+- **V (verbal):** falar palavras mágicas; impedido se a criatura está silenciada.
+- **S (somático):** gestos; exige uma mão livre.
+- **M (material):** objetos; podem ser substituídos por um foco ou bolsa de componentes, a menos que haja custo.
+
+### Acertar ou resistir
+- **Jogada de ataque de magia:** d20 + mod. de atributo de conjuração + proficiência contra a CA do alvo.
+- **CD de resistência:** 8 + mod. de atributo de conjuração + proficiência. O alvo faz uma salvaguarda.
+
+### Concentração
+Algumas magias exigem **concentração**. Regras:
+- Só é possível se concentrar em uma magia por vez; conjurar outra com concentração encerra a anterior.
+- Quando o conjurador sofre dano, faz uma **salvaguarda de Constituição**: CD 10 ou metade do dano sofrido (o que for maior), com máximo de 30.
+- Perde a concentração se ficar incapacitado ou morrer.
+
+### Áreas de efeito
+Cone, cubo, cilindro, emanação (nova no 2024), linha e esfera. Um efeito de área precisa de um **caminho livre** a partir do ponto de origem, e cobertura se aplica a salvaguardas de Destreza.
+
+### Regra da ação bônus
+Se uma criatura conjura uma magia com ação bônus, em seu turno só pode usar a ação apenas para conjurar um truque. Isso limita combinações abusivas.
+
+### Rituais
+Algumas magias possuem a etiqueta **ritual** e podem ser conjuradas sem gastar espaço se o conjurador gastar 10 minutos extras.
+
+### Preparar magias
+Cada classe tem regras próprias: alguns **preparam** a lista a cada descanso longo (clérigo, druida, mago, paladino...) e outros **conhecem** um número fixo (bardo, feiticeiro, bruxo).
+
+### Como arbitrar magias
+- **O texto da magia governa.** Se é omisso, aplique bom senso: o efeito só faz o que está escrito.
+- **Seja generoso com criatividade, firme com o poder.** Ex.: luz para cegar um inimigo? Se a descrição não diz, não funciona, mas uma jogada criativa pode render vantagem circunstancial.
+- **Anuncie claramente alvos e áreas** para evitar confusão em áreas de efeito.
+
+## Exemplos
+
+> **Concentração:** a maga mantém uma magia com concentração. Um goblin causa 14 de dano. CD = maior entre 10 e metade de 14 (7) = 10. Ela rola Constituição; se tirar 10 ou mais no total, mantém a magia.
+
+> **Espaços:** um clérigo de nível 3 tem quatro espaços de nível 1 e dois de nível 2 (confira na tabela da classe). Ele pode usar um espaço de nível 2 para conjurar uma magia de nível 1 com efeito maior.
+
+## Exercícios
+
+1. Uma druida sofre 30 de dano estando concentrada. Qual a CD de concentração? E se sofrer 8?
+2. Explique por que um truque não consome espaço de magia.
+3. O jogador diz: "Vou usar a magia de luz para queimar a ponte de corda". A magia não causa dano. Como você arbitra?
+4. Diferencie ataque de magia e CD de resistência.
+
+## Gabarito comentado
+
+1. Metade de 30 é 15, maior que 10: CD 15. Com 8, metade é 4: CD 10.
+2. Porque os truques são magias de nível 0, desenhadas para uso ilimitado.
+3. A magia não faz isso; o Mestre pode sugerir outras maneiras (óleo e fogo, uma magia de dano).
+4. Ataque: o conjurador rola contra a CA. CD: o alvo rola uma salvaguarda contra a dificuldade do conjurador.
+
+## Revisão
+
+- Magia de nível 1+ consome espaço; truques não.
+- Concentração: Constituição, CD 10 ou metade do dano (máx. 30).
+- Ataque de magia vs CA; CD = 8 + mod. + proficiência.
+- O texto da magia governa; arbitre o que ele não cobre com bom senso.`},
+
+{id:'seed-a12',disc:'d4',ordem:6,dur:30,titulo:'Conduzindo um combate na prática',
+objetivos:'- Preparar e dirigir um combate com ritmo\n- Resolver dúvidas de regra sem parar o jogo\n- Tornar o combate mais interessante que "trocar golpes"',
+conteudo:`## Teoria
+
+### Antes do combate: prepare o essencial
+Você não precisa dominar todas as regras de cor, mas precisa de:
+- **Fichas das criaturas** à mão, com ataques, CA, PV e características relevantes.
+- **Objetivo claro** para ambos os lados (monstros querem algo além de "matar os heróis").
+- **Terreno com algo interessante:** cobertura, desníveis, fogo, água, plataformas.
+- **Um método para marcar PV, condições e iniciativa** visível para todos (quadro, fichas, aplicativos ou notas).
+
+### Durante o combate: o ritmo
+1. **Anuncie o turno e o próximo:** "É a vez da Mira; Torin, prepare-se." Isso mantém todos atentos.
+2. **Peça decisões em 10 a 20 segundos.** Se o jogador demora, dê uma contagem leve; o jogo é um fluxo.
+3. **Resolva e descreva em uma frase.** O número é rápido; a descrição vem em seguida.
+4. **Mantenha os jogadores envolvidos fora do turno:** peça que preparem suas jogadas.
+5. **Use "sim, e..." e "sim, mas..."** para ações criativas.
+
+### Rotina de turnos de monstros
+Decida a ação **antes** de a vez chegar, enquanto os jogadores jogam. Assim seu turno é um segundo, não um minuto.
+
+### Táticas de monstros
+Monstros devem agir conforme sua inteligência e natureza:
+- **Animais:** atacam o alvo mais próximo ou mais fraco, fogem quando feridos.
+- **Inteligentes (bandidos, magos):** focam conjuradores, usam cobertura, pedem trégua se perdendo.
+- **Mortos-vivos e autômatos:** seguem instruções sem se preocupar com a própria sobrevivência.
+
+Lembre-se de que o objetivo é uma história divertida, não uma "luta justa". Táticas competentes tornam a vitória significativa.
+
+### Resolvendo dúvidas de regra
+- Decida rápido, anote a dúvida e revise depois da sessão.
+- Evite pesquisar no livro durante o turno de outra pessoa.
+- Peça a um jogador que domine bem as regras para ajudar a consultar, enquanto a cena segue.
+
+### Tornando o combate mais interessante
+- **Objetivos além de derrotar:** proteger um NPC, fechar um portal, escapar de um incêndio.
+- **Terreno dinâmico:** plataformas que desmoronam, lava que sobe, névoa que reduz visibilidade.
+- **Fases:** o monstro muda de comportamento na metade da vida.
+- **Consequências:** ferimentos que persistem, inimigos que fogem para voltar depois.
+
+### Segurança e conforto à mesa
+Combates podem envolver violência intensa. Converse na Sessão Zero sobre limites e use ferramentas simples (como pausar a cena ou sinalizar desconforto), garantindo que todos continuem à vontade.
+
+## Exemplos
+
+> **Descrição de abertura:** "A ponte de pedra estremece. Três bandidos descem pelas cordas e um arqueiro se posiciona no alto, atrás de um barril. O rio ruge lá embaixo. Iniciativa!"
+
+> **Monstro inteligente:** quando o chefe goblin cai abaixo da metade dos PV, ele grita para os aliados recuarem e tenta fugir pela porta dos fundos; o grupo precisa decidir se o persegue.
+
+> **Resolução rápida de dúvida:** o jogador quer saber se pode pular sobre o inimigo. Você diz: "Teste de Atletismo CD 13; se passar, você aterrissa atrás dele." Mais tarde, confirma a regra no livro.
+
+## Exercícios
+
+1. Prepare um encontro de 3 goblins e 1 líder em uma ponte: defina o objetivo dos goblins, uma característica do terreno e um gatilho de fuga.
+2. Reescreva a frase "o goblin ataca e você leva 5 de dano" em duas frases descritivas.
+3. Liste três maneiras de tornar um combate contra bandidos em uma estrada menos monótono.
+4. Descreva como lidar com um jogador que demora muito para decidir.
+
+## Gabarito comentado
+
+1. Exemplo: objetivo, roubar o baú da carroça; terreno, uma ponte estreita com corda frouxa; gatilho de fuga, o líder foge quando perde metade dos aliados.
+2. Exemplo: "O goblin salta de trás da pedra e sua lâmina enferrujada rasga seu antebraço; você sente o ardor quando 5 pontos de dor se espalham."
+3. Objetivos paralelos (proteger o cocheiro), terreno variado (carroça tombada como cobertura), bandidos com táticas distintas (arqueiro, brutamontes, líder).
+4. Conversar em particular depois; durante a cena usar uma contagem leve e oferecer opções ("você pode atacar, defender ou tentar algo criativo").
+
+## Revisão
+
+- Prepare fichas, objetivos, terreno e controle visível.
+- Mantenha o ritmo: decisões rápidas, descrições curtas e vivas.
+- Monstros agem conforme a natureza e podem fugir ou negociar.
+- Torne o combate memorável com objetivos, terreno e consequências.`}
+];
+
+/* ---------- STORE (localStorage — dados do navegador) ---------- */
+const Store = {
+  db:null,
+  seed(){
+    const stages=[],discs=[];let n=0;
+    CURRICULO.etapas.forEach((e,i)=>{
+      const sid='st'+(i+1);stages.push({id:sid,ordem:i+1,titulo:e.t});
+      e.d.forEach(t=>{n++;discs.push({id:'d'+n,stage:sid,ordem:n,titulo:t,apresentacao:(DISC_INFO['d'+n]||{}).apresentacao||'',objetivos:(DISC_INFO['d'+n]||{}).objetivos||'',aprovacao:75})});
+    });
+    return {v:2,curso:CURRICULO.curso,stages,discs,lessons:JSON.parse(JSON.stringify(AULAS_BASE)),users:{}};
+  },
+  load(){
+    try{this.db=JSON.parse(localStorage.getItem('am_db'))}catch{this.db=null}
+    if(!this.db||!this.db.v)this.db=this.seed();
+    else if(this.db.v<2){
+      const base=this.seed();
+      base.lessons.forEach(l=>{if(!this.db.lessons.some(x=>x.id===l.id))this.db.lessons.push(l)});
+      base.discs.forEach(b=>{const d=this.db.discs.find(x=>x.id===b.id);if(d){if(!d.apresentacao)d.apresentacao=b.apresentacao;if(!d.objetivos)d.objetivos=b.objetivos}});
+      this.db.v=2;this.save();
+    }
+    return this.db;
+  },
+  save(){localStorage.setItem('am_db',JSON.stringify(this.db))},
+  user(){ // dados do aluno logado
+    const id=Auth.user.id;
+    return this.db.users[id]||(this.db.users[id]={progress:{},xp:[],notifs:[],joined:new Date().toISOString(),activity:[]});
+  },
+  lessonsOf(did){return this.db.lessons.filter(l=>l.disc===did).sort((a,b)=>a.ordem-b.ordem)},
+  stats(){
+    const u=this.user(),done=Object.values(u.progress).filter(p=>p.done).length;
+    const exs=0;let discConcl=0;
+    this.db.discs.forEach(d=>{const L=this.lessonsOf(d.id);if(L.length&&L.every(l=>u.progress[l.id]?.done))discConcl++});
+    const xp=u.xp.reduce((a,x)=>a+x.v,0);
+    return {aulasConcluidas:done,exercicios:exs,discConcluidas:discConcl,xp,media:null};
+  },
+  nivel(){const c=this.stats().discConcluidas;let r=NIVEIS[0];NIVEIS.forEach(n=>{if(c>=n.min)r=n});return r.n},
+  log(txt){const u=this.user();u.activity.unshift({t:txt,at:new Date().toISOString()});u.activity=u.activity.slice(0,30)}
+};
+
+/* ---------- AUTH ---------- */
+const Auth = {
+  user:null,sb:null,
+  async initSB(){
+    if(!Config.ok())return null;
+    if(this.sb)return this.sb;
+    if(!window.supabase){
+      await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=res;s.onerror=()=>rej(new Error('Não foi possível carregar o Supabase.'));document.head.appendChild(s)});
+    }
+    const c=Config.get();this.sb=window.supabase.createClient(c.url,c.key);return this.sb;
+  },
+  async restore(){
+    const demo=localStorage.getItem('am_demo');
+    if(demo){this.user=JSON.parse(demo);return true}
+    if(Config.ok()){
+      try{const sb=await this.initSB();const {data}=await sb.auth.getSession();
+        if(data.session){const u=data.session.user;this.user={id:u.id,email:u.email,nome:u.user_metadata?.nome||u.email.split('@')[0],admin:false,mode:'supabase'};return true}
+      }catch(e){console.warn(e)}
+    }
+    return false;
+  },
+  demo(nome){this.user={id:'demo',email:'local',nome:nome||'Aprendiz',admin:true,mode:'demo'};localStorage.setItem('am_demo',JSON.stringify(this.user))},
+  async signIn(email,pass){const sb=await this.initSB();const {data,error}=await sb.auth.signInWithPassword({email,password:pass});if(error)throw error;
+    const u=data.user;this.user={id:u.id,email:u.email,nome:u.user_metadata?.nome||u.email.split('@')[0],admin:false,mode:'supabase'}},
+  async out(){localStorage.removeItem('am_demo');if(this.sb)await this.sb.auth.signOut();this.user=null;location.hash='';boot()}
+};
+
+/* ---------- MARKDOWN simples e seguro ---------- */
+function md(src){
+  const lines=esc(src).split('\n');let out='',list=null,tbl=false,para=[],inPre=false;
+  const inline=t=>t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`(.+?)`/g,'<code>$1</code>')
+    .replace(/!\[(.*?)\]\((https?:\/\/[^\s)]+)\)/g,'<img alt="$1" src="$2" loading="lazy">').replace(/\[(.+?)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  const flushP=()=>{if(para.length){out+=`<p>${inline(para.join(' '))}</p>`;para=[]}};
+  const closeL=()=>{if(list){out+=`</${list}>`;list=null}};
+  const closeT=()=>{if(tbl){out+='</table>';tbl=false}};
+  let sec=0;
+  for(const raw of lines){
+    const l=raw.trimEnd();
+    if(l.trim()===':::'){flushP();closeL();closeT();out+=inPre?'</pre>':'<pre class="diag">';inPre=!inPre;continue}
+    if(inPre){out+=l+'\n';continue}
+    if(!l.trim()){flushP();closeL();closeT();continue}
+    let m;
+    if((m=l.match(/^(#{2,3}) (.+)/))){flushP();closeL();closeT();const lv=m[1].length;if(lv===2)sec++;out+=`<h${lv} ${lv===2?`id="sec-${sec}"`:''}>${inline(m[2])}</h${lv}>`;continue}
+    if((m=l.match(/^&gt; ?(.*)/))){flushP();closeL();closeT();out+=`<blockquote>${inline(m[1])}</blockquote>`;continue}
+    if((m=l.match(/^[-*] (.+)/))){flushP();closeT();if(list!=='ul'){closeL();out+='<ul>';list='ul'}out+=`<li>${inline(m[1])}</li>`;continue}
+    if((m=l.match(/^\d+\. (.+)/))){flushP();closeT();if(list!=='ol'){closeL();out+='<ol>';list='ol'}out+=`<li>${inline(m[1])}</li>`;continue}
+    if(l.startsWith('|')){flushP();closeL();if(/^\|[\s:|-]+\|?$/.test(l))continue;const cells=l.replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+      if(!tbl){out+='<table>';tbl=true;out+='<tr>'+cells.map(c=>`<th>${inline(c)}</th>`).join('')+'</tr>'}else out+='<tr>'+cells.map(c=>`<td>${inline(c)}</td>`).join('')+'</tr>';continue}
+    closeL();closeT();para.push(l);
+  }
+  flushP();closeL();closeT();return out;
+}
+
+/* ---------- BOAS-VINDAS ---------- */
+function showWelcome(){
+  const m=$('#modal');m.classList.remove('hidden');
+  const nome=esc(Auth.user.nome);
+  m.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="w-t" style="max-width:600px;max-height:92vh;overflow-y:auto;text-align:center">
+    <svg width="72" height="86"><use href="#crest"/></svg>
+    <h2 id="w-t" style="font-size:24px;margin:10px 0 4px">Bem-vindo à Academia de Mestres</h2>
+    <p class="muted" style="letter-spacing:.14em;text-transform:uppercase;font-size:11px">Salve, ${nome}</p>
+    <div class="divider" style="margin:14px 0"><svg width="120" height="14" viewBox="0 0 240 14"><use href="#orn"/></svg></div>
+    <p style="text-align:left;margin-bottom:14px">Aqui você aprende a ser um <b style="color:var(--gold-l)">Mestre de Jogo</b> de Dungeons &amp; Dragons 5.5e, desde os fundamentos das regras até a direção de campanhas inteiras.</p>
+    <div style="text-align:left" class="grid">
+      <div class="lesson-row"><span class="num" style="font-family:var(--serif);color:var(--gold);width:26px">I</span><div><b style="font-weight:500">Uma formação em 5 etapas</b><div class="muted">20 disciplinas, de Fundamentos e Regras até a Maestria Avançada.</div></div></div>
+      <div class="lesson-row"><span class="num" style="font-family:var(--serif);color:var(--gold);width:26px">II</span><div><b style="font-weight:500">Aulas de cerca de 30 minutos</b><div class="muted">Teoria, exemplos, exercícios com gabarito e revisão. Seu ponto de leitura é salvo sozinho.</div></div></div>
+      <div class="lesson-row"><span class="num" style="font-family:var(--serif);color:var(--gold);width:26px">III</span><div><b style="font-weight:500">Progressão de verdade</b><div class="muted">Você ganha XP e conquistas, mas o nível acadêmico depende das disciplinas que concluir.</div></div></div>
+    </div>
+    <p class="muted" style="text-align:left;margin:14px 0 18px">Nesta versão, as aulas da <b>Etapa I</b> já estão disponíveis (disciplinas 01 a 04). As demais disciplinas, as avaliações, o laboratório com IA e as ferramentas de criação estão em construção e aparecem identificados como indisponíveis. Seus dados ficam salvos apenas neste navegador.</p>
+    <div class="row" style="justify-content:center"><button class="btn" data-act="welcome-go">Começar pela primeira aula →</button><button class="btn ghost" data-act="welcome-close">Ir ao painel</button></div></div>`;
+}
+function closeWelcome(){try{localStorage.setItem('am_welcomed','1')}catch{}$('#modal').classList.add('hidden')}
+
+/* ---------- ROTAS ---------- */
+const ROTAS = [
+  {id:'dashboard',t:'Início',i:'home',g:'Academia'},
+  {id:'formacao',t:'Minha Formação',i:'scroll',g:'Academia'},
+  {id:'disciplinas',t:'Disciplinas',i:'book',g:'Academia'},
+  {id:'sala',t:'Sala de Aula',i:'desk',g:'Academia'},
+  {id:'biblioteca',t:'Biblioteca',i:'lib',g:'Prática',fase:5},
+  {id:'laboratorio',t:'Laboratório de Mestragem',i:'flask',g:'Prática',fase:4},
+  {id:'combate',t:'Simulador de Combate',i:'sword',g:'Prática',fase:5},
+  {id:'oficina',t:'Oficina de Criação',i:'anvil',g:'Prática',fase:5},
+  {id:'avaliacoes',t:'Centro de Avaliações',i:'seal',g:'Prática',fase:3},
+  {id:'progresso',t:'Meu Progresso',i:'chart',g:'Conta'},
+  {id:'perfil',t:'Meu Perfil',i:'user',g:'Conta'},
+  {id:'config',t:'Configurações',i:'gear',g:'Conta'},
+  {id:'admin',t:'Painel Administrativo',i:'crown',g:'Conta',adm:true}
+];
+let VIEW_AS_STUDENT=false;
+const isAdmin=()=>Auth.user?.admin&&!VIEW_AS_STUDENT;
+function route(){const h=(location.hash||'#/dashboard').slice(2).split('/');return {id:h[0]||'dashboard',a:h[1],b:h[2]}}
+function go(p){location.hash='#/'+p}
+
+function renderNav(cur){
+  let html='',g='';
+  ROTAS.forEach(r=>{
+    if(r.adm&&!isAdmin())return;
+    if(r.g!==g){g=r.g;html+=`<div class="grp">${g}</div>`}
+    html+=`<a href="#/${r.id}" class="${cur===r.id?'on':''}">${ico(r.i)}<span>${r.t}</span>${r.fase?`<span class="tag">Fase ${r.fase}</span>`:''}</a>`;
+  });
+  $('#nav').innerHTML=html;
+}
+function renderTop(){
+  const u=Auth.user;
+  $('#hello').innerHTML=`Salve, <b>${esc(u.nome)}</b>`;
+  $('#avatar').textContent=u.nome.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+  $('#lvl').textContent=Store.nivel();
+  const p=$('#mode-pill');
+  if(u.mode==='demo'){p.classList.remove('hidden');p.textContent='Dados salvos neste navegador'}else p.classList.add('hidden');
+}
+
+/* ---------- COMPONENTES ---------- */
+const title=(t,s)=>`<div class="page-title"><h1>${t}</h1></div>${s?`<p class="sub">${s}</p>`:''}<div class="divider"><svg width="120" height="14" viewBox="0 0 240 14"><use href="#orn"/></svg></div>`;
+const empty=(icon,t,p,btn='')=>`<div class="empty"><svg viewBox="0 0 24 24"><use href="#i-${icon}"/></svg><h3>${t}</h3><p>${p}</p>${btn?`<div style="margin-top:14px">${btn}</div>`:''}</div>`;
+const bar=p=>`<div class="bar" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div>`;
+const discStatus=(d)=>{const L=Store.lessonsOf(d.id),u=Store.user();const dn=L.filter(l=>u.progress[l.id]?.done).length;return {tot:L.length,dn,pct:L.length?dn/L.length*100:0}};
+
+function formacaoStats(){
+  const D=Store.db.discs,u=Store.user();let concl=0,and=0,totL=0,dnL=0;
+  D.forEach(d=>{const s=discStatus(d);totL+=s.tot;dnL+=s.dn;if(s.tot&&s.dn===s.tot)concl++;else if(s.dn>0)and++});
+  return {concl,and,total:D.length,pct:totL?dnL/totL*100:0,totL,dnL};
+}
+function proximaAula(){
+  const u=Store.user();
+  // 1) aula em andamento mais recente; 2) primeira não concluída
+  const started=Object.entries(u.progress).filter(([id,p])=>!p.done&&p.at).sort((a,b)=>b[1].at.localeCompare(a[1].at))[0];
+  if(started){const l=Store.db.lessons.find(x=>x.id===started[0]);if(l)return l}
+  const ds=[...Store.db.discs].sort((a,b)=>a.ordem-b.ordem);
+  for(const d of ds){for(const l of Store.lessonsOf(d.id))if(!u.progress[l.id]?.done)return l}
+  return null;
+}
+
+/* ---------- PÁGINAS ---------- */
+const Pages = {
+  dashboard(){
+    const f=formacaoStats(),st=Store.stats(),u=Store.user(),nx=proximaAula();
+    const nd=nx?Store.db.discs.find(d=>d.id===nx.disc):null;
+    const act=u.activity.slice(0,5);
+    return `${title('Painel do Estudante','Seu centro de comando na Academia.')}
+    <div class="grid g2" style="grid-template-columns:1.4fr 1fr;margin-bottom:18px">
+      <div class="card hero"><h3>${esc(Store.db.curso.titulo)}</h3>
+        <div class="row" style="justify-content:space-between;margin:12px 0 8px"><span class="muted">Conclusão da formação</span><b style="color:var(--gold-l)">${f.pct.toFixed(0)}%</b></div>${bar(f.pct)}
+        <div class="grid g4" style="margin-top:18px;grid-template-columns:repeat(4,1fr)">
+          <div class="kpi">${f.concl}<small>Concluídas</small></div><div class="kpi">${f.and}<small>Em andamento</small></div>
+          <div class="kpi">${st.media??'—'}<small>Média geral</small></div><div class="kpi">${f.total}<small>Disciplinas</small></div></div>
+        <p class="muted" style="margin-top:14px">Próxima aula: <b style="color:var(--parch)">${nx?esc(nx.titulo):'nenhuma aula cadastrada'}</b></p></div>
+      <div class="card"><h3>Continuar estudando</h3>
+        ${nx?`<p class="muted">${esc(nd?.titulo||'')}</p><p style="font-size:17px;margin:6px 0 4px;font-family:var(--serif);color:var(--parch)">${esc(nx.titulo)}</p><p class="muted">Duração estimada: ${nx.dur||30} min</p>
+          <div style="margin-top:16px"><a class="btn" href="#/sala/${nx.id}">Continuar estudando →</a></div>`
+        : empty('desk','Nenhuma aula disponível','As aulas ainda não foram cadastradas. O administrador pode criá-las no Painel Administrativo.',isAdmin()?'<a class="btn sm" href="#/admin">Abrir painel</a>':'')}</div>
+    </div>
+    <div class="grid g2" style="grid-template-columns:1fr 1fr;margin-bottom:18px">
+      <div class="card"><h3>Resumo acadêmico</h3><div class="grid g2" style="gap:14px">
+        <div class="kpi">${st.aulasConcluidas}<small>Aulas concluídas</small></div><div class="kpi">${st.exercicios}<small>Exercícios</small></div>
+        <div class="kpi">${st.media??'—'}<small>Média das avaliações</small></div><div class="kpi">${CONQUISTAS.filter(c=>c.ok(st)).length}<small>Conquistas</small></div></div></div>
+      <div class="card"><h3>Histórico recente</h3>${act.length?act.map(a=>`<div class="lesson-row"><span style="flex:1;font-size:14px">${esc(a.t)}</span><span class="muted">${fmtDate(a.at)}</span></div>`).join(''):empty('scroll','Sem atividade ainda','Suas conquistas e aulas concluídas aparecerão aqui.')}</div>
+    </div>
+    <h3 style="margin-bottom:12px">Acesso rápido</h3>
+    <div class="grid g4 quick" style="grid-template-columns:repeat(5,1fr)">
+      <a href="#/sala">${ico('desk')}Sala de aula</a><a href="#/biblioteca">${ico('lib')}Biblioteca</a><a href="#/laboratorio">${ico('flask')}Simulador</a><a href="#/oficina">${ico('anvil')}Oficina de Criação</a><a href="#/avaliacoes">${ico('seal')}Avaliações</a></div>`;
+  },
+
+  formacao(){
+    const D=Store.db.discs;
+    return `${title('Minha Formação',esc(Store.db.curso.titulo))}
+    ${[...Store.db.stages].sort((a,b)=>a.ordem-b.ordem).map(s=>`<div class="stage"><h2><span class="n">${s.ordem}</span>Etapa ${['I','II','III','IV','V','VI','VII'][s.ordem-1]||s.ordem} — ${esc(s.titulo)}</h2>
+      <div class="grid" style="gap:10px">${D.filter(d=>d.stage===s.id).sort((a,b)=>a.ordem-b.ordem).map(d=>{const x=discStatus(d);return `<a class="disc" href="#/disciplinas/${d.id}"><span class="num">${String(d.ordem).padStart(2,'0')}</span><div class="t"><b>${esc(d.titulo)}</b><span class="muted">${x.tot?`${x.dn}/${x.tot} aulas`:'Aulas ainda não cadastradas'}</span></div><div style="width:120px">${bar(x.pct)}</div></a>`}).join('')}</div></div>`).join('')}`;
+  },
+
+  disciplinas(id){
+    if(id)return Pages.disciplina(id);
+    return `${title('Disciplinas','Todas as disciplinas da formação.')}<div class="grid g3">${Store.db.discs.sort((a,b)=>a.ordem-b.ordem).map(d=>{const x=discStatus(d);return `<a class="card disc" style="flex-direction:column;align-items:stretch;text-decoration:none" href="#/disciplinas/${d.id}"><span class="num">${String(d.ordem).padStart(2,'0')}</span><b style="font-family:var(--serif);color:var(--gold-l)">${esc(d.titulo)}</b><span class="muted">${x.tot} aula(s) · aprovação ≥ ${d.aprovacao}</span>${bar(x.pct)}</a>`}).join('')}</div>`;
+  },
+  disciplina(id){
+    const d=Store.db.discs.find(x=>x.id===id);if(!d)return empty('book','Disciplina não encontrada','Volte à lista de disciplinas.','<a class="btn sm" href="#/disciplinas">Ver disciplinas</a>');
+    const L=Store.lessonsOf(id),u=Store.user();
+    return `${title(esc(d.titulo),`Disciplina ${String(d.ordem).padStart(2,'0')} · nota mínima de aprovação: ${d.aprovacao}`)}
+    <div class="grid g2" style="grid-template-columns:1.6fr 1fr">
+      <div class="card"><h3>Apresentação</h3><p class="muted" style="color:var(--parch)">${d.apresentacao?esc(d.apresentacao):'Apresentação ainda não cadastrada.'}</p>
+        <h3 style="margin-top:18px">Objetivos de aprendizagem</h3>${d.objetivos?`<div class="prose">${md(d.objetivos)}</div>`:'<p class="muted">Objetivos ainda não cadastrados.</p>'}</div>
+      <div class="card"><h3>Aulas</h3>${L.length?L.map((l,i)=>`<a class="lesson-row" style="text-decoration:none;color:inherit" href="#/sala/${l.id}"><span class="check ${u.progress[l.id]?.done?'done':''}">${u.progress[l.id]?.done?'✓':''}</span><span style="flex:1">${i+1}. ${esc(l.titulo)}</span><span class="muted">${l.dur||30} min</span></a>`).join(''):empty('scroll','Sem aulas','Nenhuma aula cadastrada nesta disciplina.',isAdmin()?`<a class="btn sm" href="#/admin/${id}">Adicionar aulas</a>`:'')}
+        <p class="muted" style="margin-top:14px">Exercícios, avaliação final e projeto prático chegam nas próximas fases.</p></div></div>`;
+  },
+
+  sala(id){
+    if(!id){
+      const nx=proximaAula();
+      return `${title('Sala de Aula','Escolha uma aula para estudar.')}${nx?`<div class="card hero"><h3>Sua próxima aula</h3><p style="margin:8px 0 14px">${esc(nx.titulo)}</p><a class="btn" href="#/sala/${nx.id}">Abrir aula →</a></div>`:empty('desk','Nenhuma aula cadastrada','Assim que o conteúdo for publicado, ele aparecerá aqui.',isAdmin()?'<a class="btn sm" href="#/admin">Criar primeira aula</a>':'')}`;
+    }
+    const l=Store.db.lessons.find(x=>x.id===id);
+    if(!l)return empty('desk','Aula não encontrada','Ela pode ter sido removida.','<a class="btn sm" href="#/sala">Voltar</a>');
+    const d=Store.db.discs.find(x=>x.id===l.disc),u=Store.user(),p=u.progress[id]||{};
+    const body=md(l.conteudo||'');
+    const heads=[...body.matchAll(/<h2 id="(sec-\d+)">(.*?)<\/h2>/g)];
+    const L=Store.lessonsOf(l.disc),idx=L.findIndex(x=>x.id===id);
+    return `<div class="muted" style="margin-bottom:6px"><a href="#/disciplinas/${d.id}">${esc(d.titulo)}</a> · Aula ${idx+1} · ${l.dur||30} min</div>
+    <div class="page-title"><h1>${esc(l.titulo)}</h1>${p.done?'<span class="pill ok">Concluída</span>':''}</div><div class="divider"><svg width="120" height="14" viewBox="0 0 240 14"><use href="#orn"/></svg></div>
+    <div class="reader"><div class="toc"><b style="font-family:var(--serif);color:var(--gold);font-size:12px;letter-spacing:.15em;display:block;margin-bottom:8px">ÍNDICE</b>
+      ${heads.length?heads.map(h=>`<a href="#" data-scroll="${h[1]}">${h[2]}</a>`).join(''):'<span class="muted">Sem seções.</span>'}</div>
+    <div>
+      ${l.objetivos?`<div class="card" style="margin-bottom:18px"><h3>Objetivos de aprendizagem</h3><div class="prose">${md(l.objetivos)}</div></div>`:''}
+      <article class="prose card">${body||'<p class="muted">Conteúdo ainda não cadastrado.</p>'}</article>
+      <div class="row" style="margin-top:20px;justify-content:space-between">
+        <div>${idx>0?`<a class="btn ghost" href="#/sala/${L[idx-1].id}">← Anterior</a>`:''}</div>
+        <div class="row">${p.done?`<button class="btn ghost" data-act="undone" data-id="${id}">Desmarcar conclusão</button>`:`<button class="btn" data-act="done" data-id="${id}">Concluir aula ✓</button>`}
+        ${idx<L.length-1?`<a class="btn ghost" href="#/sala/${L[idx+1].id}">Próxima →</a>`:''}</div></div>
+      <p class="muted" style="margin-top:10px">Seu ponto de leitura é salvo automaticamente. Conteúdo didático original da Academia; as regras são resumidas e explicadas com palavras próprias, então confira o texto oficial do Livro do Jogador, do Guia do Mestre e do Manual dos Monstros (2024) em caso de dúvida.</p>
+    </div></div>`;
+  },
+
+  progresso(){
+    const st=Store.stats(),f=formacaoStats(),nv=Store.nivel(),u=Store.user();
+    const idx=NIVEIS.findIndex(n=>n.n===nv),nxt=NIVEIS[idx+1];
+    return `${title('Meu Progresso','Nível acadêmico depende de disciplinas concluídas — XP não substitui domínio.')}
+    <div class="grid g4" style="margin-bottom:18px"><div class="card kpi">${nv}<small>Nível acadêmico</small></div><div class="card kpi">${st.xp}<small>XP acumulado</small></div><div class="card kpi">${st.aulasConcluidas}<small>Aulas concluídas</small></div><div class="card kpi">${f.pct.toFixed(0)}%<small>Formação</small></div></div>
+    <div class="card" style="margin-bottom:18px"><h3>Próximo nível</h3>${nxt?`<p class="muted">Conclua ${nxt.min} disciplinas para alcançar <b style="color:var(--gold-l)">${nxt.n}</b> (${st.discConcluidas}/${nxt.min}).</p><div style="margin-top:10px">${bar(Math.min(100,st.discConcluidas/nxt.min*100))}</div>`:'<p>Você alcançou o nível máximo.</p>'}
+      <p class="muted" style="margin-top:10px">Nesta versão, uma disciplina conta como concluída quando todas as aulas foram finalizadas. Com o Centro de Avaliações (Fase 3), a aprovação na prova final também será exigida.</p></div>
+    <div class="grid g2"><div class="card"><h3>Conquistas</h3>${CONQUISTAS.map(c=>{const ok=c.ok(st);return `<div class="lesson-row"><span class="check ${ok?'done':''}">${ok?'✓':''}</span><div style="flex:1"><b style="font-weight:500">${c.t}</b><div class="muted">${c.d}</div></div></div>`}).join('')}</div>
+    <div class="card"><h3>Histórico de XP</h3>${u.xp.length?u.xp.slice().reverse().slice(0,10).map(x=>`<div class="lesson-row"><span style="flex:1">${esc(x.r)}</span><b style="color:var(--gold-l)">+${x.v}</b></div>`).join(''):empty('chart','Sem XP ainda','Conclua uma aula para ganhar XP.')}</div></div>`;
+  },
+
+  perfil(){
+    const U=Auth.user,st=Store.stats(),f=formacaoStats(),u=Store.user();
+    return `${title('Meu Perfil','Sua ficha de estudante.')}
+    <div class="grid g2" style="grid-template-columns:1fr 2fr">
+      <div class="card" style="text-align:center"><div class="avatar" style="width:84px;height:84px;font-size:30px;margin:0 auto 12px">${esc(U.nome.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</div>
+        <h3 style="font-size:18px">${esc(U.nome)}</h3><p class="muted">${U.mode==='demo'?'Acesso neste navegador':esc(U.email)}</p><p style="margin-top:10px"><span class="lvl">${Store.nivel()}</span></p>
+        <div class="row" style="justify-content:center;margin-top:16px"><button class="btn ghost sm" data-act="welcome-show">Rever boas-vindas</button><button class="btn ghost sm" data-act="logout">Sair</button></div></div>
+      <div class="card"><h3>Dados acadêmicos</h3>
+        <div class="lesson-row"><span style="flex:1" class="muted">Ingresso</span>${fmtDate(u.joined)}</div>
+        <div class="lesson-row"><span style="flex:1" class="muted">Curso atual</span><span style="text-align:right">${esc(Store.db.curso.titulo)}</span></div>
+        <div class="lesson-row"><span style="flex:1" class="muted">Progresso geral</span>${f.pct.toFixed(0)}%</div>
+        <div class="lesson-row"><span style="flex:1" class="muted">Disciplinas concluídas</span>${f.concl}/${f.total}</div>
+        <div class="lesson-row"><span style="flex:1" class="muted">Notas</span>Sem avaliações realizadas</div>
+        <div class="lesson-row"><span style="flex:1" class="muted">Conquistas</span>${CONQUISTAS.filter(c=>c.ok(st)).length}/${CONQUISTAS.length}</div>
+        <div class="lesson-row"><span style="flex:1" class="muted">Projetos</span>Disponível na Fase 5</div></div></div>`;
+  },
+
+  config(){
+    const c=Config.get();
+    return `${title('Configurações','Conexão com o Supabase e dados locais.')}
+    <div class="grid g2" style="grid-template-columns:1fr 1fr;align-items:start">
+    <div class="card"><h3>Conexão com Supabase</h3>
+      <p class="muted">Status: ${Config.ok()?'<span class="pill ok">configurado</span>':'<span class="pill demo">não configurado</span>'}</p>
+      <p class="muted" style="margin-top:8px">Com o Supabase configurado, o login e o cadastro usam o Supabase Auth. Nesta versão (0.1), o conteúdo das aulas e o progresso ainda ficam no armazenamento local deste navegador; a sincronização com as tabelas vem em uma próxima etapa. Use apenas a chave <b>anon</b> (pública) — jamais a service_role.</p>
+      <label for="c-url">URL do projeto</label><input id="c-url" value="${esc(c.url||'')}" placeholder="https://xxxx.supabase.co">
+      <label for="c-key">Chave anon</label><input id="c-key" value="${esc(c.key||'')}" placeholder="eyJ...">
+      <div class="row" style="margin-top:16px"><button class="btn" data-act="savecfg">Salvar</button>${Config.ok()?'<button class="btn danger" data-act="clearcfg">Remover</button>':''}</div></div>
+    <div class="card"><h3>Dados locais</h3><p class="muted">Exporte uma cópia do conteúdo e do progresso salvos neste navegador.</p>
+      <div class="row" style="margin-top:14px"><button class="btn ghost" data-act="export">Exportar JSON</button><button class="btn danger" data-act="reset">Apagar dados locais</button></div>
+      <h3 style="margin-top:24px">IA (OpenAI)</h3><p class="muted">As chamadas de IA <b>não</b> acontecem neste arquivo: chaves secretas nunca devem ficar no navegador. A Fase 4 usará Supabase Edge Functions como backend para proteger a chave, controlar consumo e salvar histórico. Estado: <span class="pill demo">indisponível</span></p></div></div>
+    <div class="card" style="margin-top:18px"><div class="row" style="justify-content:space-between"><h3>Esquema do banco de dados (SQL)</h3><button class="btn ghost sm" data-act="copysql">Copiar SQL</button></div>
+      <p class="muted" style="margin:6px 0 12px">Cole no SQL Editor do Supabase. Cria as 24 tabelas, índices e políticas RLS (cada aluno vê e altera só os próprios dados; conteúdo publicado é público para leitura; escrita de conteúdo só para administradores).</p><pre class="sql" id="sql">${esc(SQL)}</pre></div>`;
+  },
+
+  admin(did){
+    if(!isAdmin())return empty('crown','Acesso restrito','Esta área é exclusiva para administradores.');
+    if(did&&did.startsWith('edit-'))return Pages.editorAula(did.slice(5));
+    if(did&&did.startsWith('new-'))return Pages.editorAula(null,did.slice(4));
+    if(did)return Pages.adminDisc(did);
+    const D=[...Store.db.discs].sort((a,b)=>a.ordem-b.ordem);
+    return `${title('Painel Administrativo','Gerencie disciplinas e aulas sem mexer em código.')}
+    <div class="row" style="margin-bottom:16px"><button class="btn" data-act="newdisc">+ Nova disciplina</button><button class="btn ghost" data-act="viewstudent">Visualizar como aluno</button></div>
+    <div class="grid g4" style="margin-bottom:18px"><div class="card kpi">${D.length}<small>Disciplinas</small></div><div class="card kpi">${Store.db.lessons.length}<small>Aulas</small></div><div class="card kpi">${Store.db.stages.length}<small>Etapas</small></div><div class="card kpi">${Object.keys(Store.db.users).length}<small>Alunos (local)</small></div></div>
+    <div class="card"><h3>Disciplinas</h3>${D.map((d,i)=>`<div class="lesson-row"><span class="num" style="font-family:var(--serif);color:var(--gold);width:30px">${String(i+1).padStart(2,'0')}</span><a style="flex:1" href="#/admin/${d.id}">${esc(d.titulo)} <span class="muted">· ${Store.lessonsOf(d.id).length} aula(s)</span></a>
+      <button class="btn ghost sm" data-act="dup" data-id="${d.id}" ${i===0?'disabled':''} aria-label="Subir">↑</button><button class="btn ghost sm" data-act="ddown" data-id="${d.id}" ${i===D.length-1?'disabled':''} aria-label="Descer">↓</button>
+      <button class="btn danger sm" data-act="deldisc" data-id="${d.id}">Remover</button></div>`).join('')}</div>
+    <p class="muted" style="margin-top:12px">Provas, biblioteca, gestão de usuários e revisão de conteúdo de IA serão adicionados nas fases seguintes.</p>`;
+  },
+  adminDisc(id){
+    const d=Store.db.discs.find(x=>x.id===id);if(!d)return empty('book','Não encontrada','');
+    const L=Store.lessonsOf(id);
+    return `${title('Editar: '+esc(d.titulo),'<a href="#/admin">← voltar ao painel</a>')}
+    <div class="grid g2" style="grid-template-columns:1fr 1fr;align-items:start">
+    <div class="card"><h3>Dados da disciplina</h3>
+      <label for="e-t">Título</label><input id="e-t" value="${esc(d.titulo)}">
+      <label for="e-a">Apresentação</label><textarea id="e-a" style="font-family:var(--sans)">${esc(d.apresentacao)}</textarea>
+      <label for="e-o">Objetivos de aprendizagem (uma linha por item, começando com “- ”)</label><textarea id="e-o">${esc(d.objetivos)}</textarea>
+      <label for="e-n">Nota mínima de aprovação</label><input id="e-n" type="number" min="0" max="100" value="${d.aprovacao}">
+      <div style="margin-top:16px"><button class="btn" data-act="savedisc" data-id="${id}">Salvar disciplina</button></div></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h3>Aulas</h3><a class="btn sm" href="#/admin/new-${id}">+ Nova aula</a></div>
+      ${L.length?L.map((l,i)=>`<div class="lesson-row"><span style="flex:1">${i+1}. ${esc(l.titulo)}</span><a class="btn ghost sm" href="#/admin/edit-${l.id}">Editar</a><button class="btn ghost sm" data-act="lup" data-id="${l.id}" ${i===0?'disabled':''}>↑</button><button class="btn ghost sm" data-act="ldown" data-id="${l.id}" ${i===L.length-1?'disabled':''}>↓</button><button class="btn danger sm" data-act="dellesson" data-id="${l.id}">×</button></div>`).join(''):empty('scroll','Nenhuma aula','Crie a primeira aula desta disciplina.')}</div></div>`;
+  },
+  editorAula(lid,did){
+    const l=lid?Store.db.lessons.find(x=>x.id===lid):null;
+    if(lid&&!l)return empty('scroll','Aula não encontrada','');
+    const disc=l?l.disc:did;
+    const tpl=`## Teoria\n\nExplique o conceito aqui.\n\n## Exemplos\n\n> **Exemplo:** descreva uma situação de mesa.\n\n## Exercícios\n\n1. Primeira atividade.\n\n## Aplicação prática\n\nProponha uma tarefa para a próxima sessão.\n\n## Revisão\n\n- Ponto-chave 1\n- Ponto-chave 2`;
+    return `${title(l?'Editar aula':'Nova aula','<a href="#/admin/'+disc+'">← voltar à disciplina</a>')}
+    <div class="grid g2" style="grid-template-columns:1fr 1fr;align-items:start"><div class="card">
+      <label for="l-t">Título</label><input id="l-t" value="${esc(l?.titulo||'')}">
+      <label for="l-d">Duração estimada (min)</label><input id="l-d" type="number" min="5" value="${l?.dur||30}">
+      <label for="l-o">Objetivos (lista com “- ”)</label><textarea id="l-o" style="min-height:80px">${esc(l?.objetivos||'')}</textarea>
+      <label for="l-c">Conteúdo — Markdown: ## seções, **negrito**, *itálico*, listas, &gt; destaque, tabelas com |, imagens ![alt](https://…)</label>
+      <textarea id="l-c" style="min-height:340px">${esc(l?.conteudo||tpl)}</textarea>
+      <div class="row" style="margin-top:16px"><button class="btn" data-act="savelesson" data-id="${l?.id||''}" data-disc="${disc}">Salvar aula</button><a class="btn ghost" href="#/admin/${disc}">Cancelar</a></div></div>
+    <div class="card"><h3>Pré-visualização</h3><div class="prose" id="l-prev">${md(l?.conteudo||tpl)}</div></div></div>`;
+  }
+};
+
+/* páginas de fases futuras — claramente identificadas */
+const FUTURAS = {
+  biblioteca:[5,'lib','Biblioteca do Mestre','Biblioteca pesquisável com filtros, favoritos, tags e histórico, sempre indicando versão e fonte. Conteúdo próprio e autorizado, sem reproduzir livros comerciais.'],
+  laboratorio:[4,'flask','Laboratório de Mestragem','Simulador com IA que interpreta jogadores e avalia a condução do mestre. Exige backend seguro para a chave da OpenAI.'],
+  combate:[5,'sword','Simulador de Combate','Grupos, monstros cadastrados com fonte e versão, iniciativa, turnos, condições e análise de dificuldade.'],
+  oficina:[5,'anvil','Oficina de Criação','Criadores de NPCs, missões, encontros e campanhas, com projetos salvos.'],
+  avaliacoes:[3,'seal','Centro de Avaliações','Provas com vários tipos de questão, nota de 0 a 100 (aprovação ≥ 75), relatórios e correção assistida por IA com critérios visíveis.']
+};
+function futura(id){const [f,i,t,d]=FUTURAS[id];return `${title(t)}<div class="empty"><svg viewBox="0 0 24 24"><use href="#i-${i}"/></svg><h3>Indisponível nesta versão</h3><p style="max-width:520px;margin:0 auto 12px">${d}</p><span class="pill demo">Planejado para a Fase ${f}</span></div>`}
+
+/* ---------- SQL SUPABASE ---------- */
+const SQL = `-- Academia de Mestres · esquema Supabase (v0.1)
+create extension if not exists "pgcrypto";
+
+create table profiles(id uuid primary key references auth.users on delete cascade,nome text not null,avatar_url text,nivel text default 'Aprendiz',role text not null default 'aluno' check(role in('aluno','admin')),created_at timestamptz default now());
+create table courses(id uuid primary key default gen_random_uuid(),titulo text not null,descricao text,versao_regras text default 'D&D 5.5e',publicado boolean default false,created_at timestamptz default now());
+create table stages(id uuid primary key default gen_random_uuid(),course_id uuid not null references courses on delete cascade,ordem int not null,titulo text not null);
+create table disciplines(id uuid primary key default gen_random_uuid(),stage_id uuid not null references stages on delete cascade,ordem int not null,titulo text not null,apresentacao text,objetivos text,nota_minima int default 75);
+create table modules(id uuid primary key default gen_random_uuid(),discipline_id uuid not null references disciplines on delete cascade,ordem int not null,titulo text not null);
+create table lessons(id uuid primary key default gen_random_uuid(),module_id uuid not null references modules on delete cascade,ordem int not null,titulo text not null,objetivos text,conteudo_md text,duracao_min int default 30,publicado boolean default false);
+create table lesson_progress(user_id uuid references profiles on delete cascade,lesson_id uuid references lessons on delete cascade,concluida boolean default false,posicao numeric default 0,updated_at timestamptz default now(),primary key(user_id,lesson_id));
+create table exercises(id uuid primary key default gen_random_uuid(),lesson_id uuid references lessons on delete cascade,enunciado text not null,tipo text,gabarito jsonb);
+create table assessments(id uuid primary key default gen_random_uuid(),discipline_id uuid references disciplines on delete cascade,titulo text not null,criterios jsonb default '{"teorico":25,"regras":25,"pratica":30,"improviso":20}',nota_minima int default 75);
+create table questions(id uuid primary key default gen_random_uuid(),assessment_id uuid references assessments on delete cascade,tipo text not null,enunciado text not null,opcoes jsonb,gabarito jsonb,explicacao text,criterio text,peso numeric default 1);
+create table assessment_attempts(id uuid primary key default gen_random_uuid(),assessment_id uuid references assessments on delete cascade,user_id uuid references profiles on delete cascade,nota numeric,relatorio jsonb,created_at timestamptz default now());
+create table assessment_answers(id uuid primary key default gen_random_uuid(),attempt_id uuid references assessment_attempts on delete cascade,question_id uuid references questions on delete cascade,resposta jsonb,nota numeric,feedback text);
+create table grades(id uuid primary key default gen_random_uuid(),user_id uuid references profiles on delete cascade,discipline_id uuid references disciplines on delete cascade,nota numeric,aprovado boolean,created_at timestamptz default now());
+create table achievements(id uuid primary key default gen_random_uuid(),codigo text unique,titulo text,descricao text);
+create table user_achievements(user_id uuid references profiles on delete cascade,achievement_id uuid references achievements on delete cascade,earned_at timestamptz default now(),primary key(user_id,achievement_id));
+create table xp_transactions(id uuid primary key default gen_random_uuid(),user_id uuid references profiles on delete cascade,valor int not null,motivo text,created_at timestamptz default now());
+create table library_entries(id uuid primary key default gen_random_uuid(),categoria text,titulo text not null,conteudo_md text,fonte text not null,versao text not null,tags text[],publicado boolean default false);
+create table favorites(user_id uuid references profiles on delete cascade,entry_id uuid references library_entries on delete cascade,primary key(user_id,entry_id));
+create table simulations(id uuid primary key default gen_random_uuid(),user_id uuid references profiles on delete cascade,modo text,dificuldade text,relatorio jsonb,created_at timestamptz default now());
+create table simulation_messages(id uuid primary key default gen_random_uuid(),simulation_id uuid references simulations on delete cascade,papel text,conteudo text,created_at timestamptz default now());
+create table projects(id uuid primary key default gen_random_uuid(),user_id uuid references profiles on delete cascade,tipo text,titulo text,created_at timestamptz default now());
+create table project_items(id uuid primary key default gen_random_uuid(),project_id uuid references projects on delete cascade,tipo text,dados jsonb,created_at timestamptz default now());
+create table notifications(id uuid primary key default gen_random_uuid(),user_id uuid references profiles on delete cascade,titulo text,corpo text,lida boolean default false,created_at timestamptz default now());
+create table ai_conversations(id uuid primary key default gen_random_uuid(),user_id uuid references profiles on delete cascade,servico text,mensagens jsonb,tokens int default 0,created_at timestamptz default now());
+
+-- índices
+create index on stages(course_id);create index on disciplines(stage_id);create index on modules(discipline_id);create index on lessons(module_id);
+create index on lesson_progress(user_id);create index on assessment_attempts(user_id);create index on xp_transactions(user_id);
+create index on library_entries using gin(tags);create index on notifications(user_id,lida);create index on ai_conversations(user_id);
+
+-- função de administrador
+create or replace function is_admin() returns boolean language sql stable security definer as
+$$ select exists(select 1 from profiles where id=auth.uid() and role='admin') $$;
+
+-- cria perfil automaticamente ao cadastrar
+create or replace function handle_new_user() returns trigger language plpgsql security definer as
+$$ begin insert into profiles(id,nome) values(new.id,coalesce(new.raw_user_meta_data->>'nome',split_part(new.email,'@',1))); return new; end $$;
+create trigger on_auth_user_created after insert on auth.users for each row execute function handle_new_user();
+
+-- RLS: ativar em todas as tabelas
+do $$ declare t text; begin for t in select tablename from pg_tables where schemaname='public' loop execute format('alter table %I enable row level security',t); end loop; end $$;
+
+-- conteúdo: leitura para autenticados, escrita só admin
+do $$ declare t text; begin foreach t in array array['courses','stages','disciplines','modules','lessons','exercises','assessments','questions','achievements','library_entries'] loop
+  execute format('create policy "%1$s_ler" on %1$I for select to authenticated using(true)',t);
+  execute format('create policy "%1$s_admin" on %1$I for all to authenticated using(is_admin()) with check(is_admin())',t);
+end loop; end $$;
+
+-- dados do aluno: só os próprios (admin lê todos)
+do $$ declare t text; begin foreach t in array array['lesson_progress','assessment_attempts','grades','user_achievements','xp_transactions','favorites','simulations','projects','notifications','ai_conversations'] loop
+  execute format('create policy "%1$s_own" on %1$I for all to authenticated using(user_id=auth.uid() or is_admin()) with check(user_id=auth.uid() or is_admin())',t);
+end loop; end $$;
+create policy profiles_own on profiles for select to authenticated using(id=auth.uid() or is_admin());
+create policy profiles_upd on profiles for update to authenticated using(id=auth.uid()) with check(id=auth.uid() and role=(select role from profiles where id=auth.uid()));
+create policy answers_own on assessment_answers for all to authenticated using(exists(select 1 from assessment_attempts a where a.id=attempt_id and (a.user_id=auth.uid() or is_admin())));
+create policy sim_msgs_own on simulation_messages for all to authenticated using(exists(select 1 from simulations s where s.id=simulation_id and s.user_id=auth.uid()));
+create policy items_own on project_items for all to authenticated using(exists(select 1 from projects p where p.id=project_id and p.user_id=auth.uid()));
+`;
+
+/* ---------- RENDER / EVENTOS ---------- */
+function render(){
+  if(!Auth.user)return;
+  const r=route();
+  renderNav(r.id);renderTop();
+  let html;
+  try{
+    if(FUTURAS[r.id])html=futura(r.id);
+    else if(r.id==='sala')html=Pages.sala(r.a);
+    else if(r.id==='disciplinas')html=Pages.disciplinas(r.a);
+    else if(r.id==='admin')html=Pages.admin(r.a);
+    else if(Pages[r.id])html=Pages[r.id]();
+    else html=Pages.dashboard();
+  }catch(e){console.error(e);html=empty('scroll','Algo deu errado','Não foi possível exibir esta página. Tente voltar ao início.','<a class="btn sm" href="#/dashboard">Ir ao início</a>')}
+  if(VIEW_AS_STUDENT&&Auth.user.admin)html=`<div class="notice" style="margin-bottom:16px">Você está visualizando como aluno. <a href="#" data-act="exitview">Voltar ao modo administrador</a></div>`+html;
+  $('#view').innerHTML=html;
+  window.scrollTo(0,0);$('#side').classList.remove('open');$('#scrim').classList.remove('open');
+  if(r.id==='sala'&&r.a)restorePos(r.a);
+  if(r.id==='admin'&&r.a&&(r.a.startsWith('edit-')||r.a.startsWith('new-'))){const c=$('#l-c');if(c)c.addEventListener('input',()=>$('#l-prev').innerHTML=md(c.value))}
+}
+function restorePos(id){
+  const p=Store.user().progress[id];
+  if(p?.pos>0.02){setTimeout(()=>window.scrollTo({top:p.pos*(document.documentElement.scrollHeight-innerHeight)}),60);toast('Retomando de onde você parou')}
+}
+let scrollT;
+window.addEventListener('scroll',()=>{
+  const r=route();if(r.id!=='sala'||!r.a||!Auth.user)return;
+  clearTimeout(scrollT);scrollT=setTimeout(()=>{
+    const l=Store.db.lessons.find(x=>x.id===r.a);if(!l)return;
+    const max=document.documentElement.scrollHeight-innerHeight;
+    const u=Store.user(),p=u.progress[r.a]||(u.progress[r.a]={});
+    p.pos=max>0?scrollY/max:0;p.at=new Date().toISOString();Store.save();
+  },400);
+},{passive:true});
+
+function reorder(arr,id,dir){const i=arr.findIndex(x=>x.id===id),j=i+dir;if(j<0||j>=arr.length)return;[arr[i].ordem,arr[j].ordem]=[arr[j].ordem,arr[i].ordem]}
+function normalize(arr){arr.sort((a,b)=>a.ordem-b.ordem).forEach((x,i)=>x.ordem=i+1)}
+
+document.addEventListener('click',async e=>{
+  const sc=e.target.closest('[data-scroll]');
+  if(sc){e.preventDefault();document.getElementById(sc.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.closest('#avatar')){go('perfil');return}
+  if(e.target.closest('#bell')){const n=Store.user().notifs;toast(n.length?`${n.length} notificação(ões)`:'Nenhuma notificação por enquanto');return}
+  const el=e.target.closest('[data-act]');if(!el)return;
+  e.preventDefault();
+  const a=el.dataset.act,id=el.dataset.id,db=Store.db,u=Auth.user?Store.user():null;
+  switch(a){
+    case 'done':{const p=u.progress[id]||(u.progress[id]={});if(!p.done){p.done=true;p.doneAt=new Date().toISOString();const first=!u.xp.some(x=>x.l===id);if(first)u.xp.push({v:XP_AULA,r:'Aula concluída',l:id,at:p.doneAt});
+        const l=db.lessons.find(x=>x.id===id);Store.log('Concluiu a aula “'+l.titulo+'”');Store.save();toast(first?'Aula concluída! +'+XP_AULA+' XP':'Aula concluída');}
+      const L=Store.lessonsOf(db.lessons.find(x=>x.id===id).disc),idx=L.findIndex(x=>x.id===id);if(L[idx+1])go('sala/'+L[idx+1].id);else render();break}
+    case 'undone':{const p=u.progress[id];if(p){p.done=false;const i=u.xp.findIndex(x=>x.r==='Aula concluída');Store.save()}render();break}
+    case 'logout':Auth.out();break;
+    case 'welcome-go':closeWelcome();{const f=db.lessons.filter(l=>l.disc==='d1').sort((a,b)=>a.ordem-b.ordem)[0]||db.lessons[0];go(f?'sala/'+f.id:'dashboard')}break;
+    case 'welcome-close':closeWelcome();go('dashboard');break;
+    case 'welcome-show':showWelcome();break;
+    case 'savecfg':{const url=$('#c-url').value.trim(),key=$('#c-key').value.trim();if(!/^https:\/\/.+/.test(url)||key.length<20){toast('Informe uma URL https e uma chave anon válidas');return}Config.set({url,key});Auth.sb=null;toast('Configuração salva');render();break}
+    case 'clearcfg':Config.set({});Auth.sb=null;toast('Configuração removida');render();break;
+    case 'copysql':try{await navigator.clipboard.writeText(SQL);toast('SQL copiado')}catch{const r=document.createRange();r.selectNodeContents($('#sql'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Selecionado — use Ctrl+C')}break;
+    case 'export':{const b=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const x=document.createElement('a');x.href=URL.createObjectURL(b);x.download='academia-de-mestres-dados.json';x.click();break}
+    case 'reset':confirmModal('Apagar dados locais','Isso remove aulas, disciplinas editadas e todo o progresso salvo neste navegador. Não pode ser desfeito.',()=>{localStorage.removeItem('am_db');Store.load();toast('Dados apagados');render()},'Apagar');break;
+    case 'viewstudent':VIEW_AS_STUDENT=true;go('dashboard');render();break;
+    case 'exitview':VIEW_AS_STUDENT=false;go('admin');render();break;
+    case 'newdisc':{const t=prompt('Título da nova disciplina:');if(t&&t.trim()){const st=[...db.stages].sort((a,b)=>b.ordem-a.ordem)[0];db.discs.push({id:uid(),stage:st.id,ordem:db.discs.length+1,titulo:t.trim(),apresentacao:'',objetivos:'',aprovacao:75});Store.save();render()}break}
+    case 'dup':case 'ddown':{const D=[...db.discs].sort((a,b)=>a.ordem-b.ordem);reorder(D,id,a==='dup'?-1:1);normalize(db.discs);Store.save();render();break}
+    case 'deldisc':confirmModal('Remover disciplina','A disciplina e todas as suas aulas serão removidas.',()=>{db.discs=db.discs.filter(d=>d.id!==id);db.lessons=db.lessons.filter(l=>l.disc!==id);normalize(db.discs);Store.save();render()},'Remover');break;
+    case 'savedisc':{const d=db.discs.find(x=>x.id===id);const t=$('#e-t').value.trim();if(!t){toast('O título é obrigatório');return}
+      d.titulo=t;d.apresentacao=$('#e-a').value;d.objetivos=$('#e-o').value;d.aprovacao=Math.max(0,Math.min(100,+$('#e-n').value||75));Store.save();toast('Disciplina salva');break}
+    case 'lup':case 'ldown':{const l=db.lessons.find(x=>x.id===id),L=Store.lessonsOf(l.disc);reorder(L,id,a==='lup'?-1:1);L.sort((x,y)=>x.ordem-y.ordem).forEach((x,i)=>x.ordem=i+1);Store.save();render();break}
+    case 'dellesson':confirmModal('Remover aula','Esta aula será removida.',()=>{const l=db.lessons.find(x=>x.id===id);db.lessons=db.lessons.filter(x=>x.id!==id);Store.lessonsOf(l.disc).forEach((x,i)=>x.ordem=i+1);Store.save();render()},'Remover');break;
+    case 'savelesson':{const t=$('#l-t').value.trim();if(!t){toast('O título é obrigatório');return}
+      const data={titulo:t,dur:Math.max(5,+$('#l-d').value||30),objetivos:$('#l-o').value,conteudo:$('#l-c').value};
+      if(id){Object.assign(db.lessons.find(x=>x.id===id),data)}else{const disc=el.dataset.disc;db.lessons.push({id:uid(),disc,ordem:Store.lessonsOf(disc).length+1,...data})}
+      Store.save();toast('Aula salva');go('admin/'+el.dataset.disc);break}
+  }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='avatar')go('perfil');if(e.key==='Escape'){if($('#modal .box h2#w-t'))closeWelcome();else $('#modal').classList.add('hidden')}});
+window.addEventListener('hashchange',render);
+$('#menu-btn').onclick=()=>{$('#side').classList.add('open');$('#scrim').classList.add('open')};
+$('#scrim').onclick=()=>{$('#side').classList.remove('open');$('#scrim').classList.remove('open')};
+
+/* entrada */
+$('#enter-form').addEventListener('submit',e=>{e.preventDefault();Auth.demo($('#e-name').value.trim());boot()});
+$('#auth-form').addEventListener('submit',async e=>{
+  e.preventDefault();const err=$('#a-err');err.textContent='';
+  const mail=$('#a-mail').value.trim(),pass=$('#a-pass').value;
+  if(!/^\S+@\S+\.\S+$/.test(mail)){err.textContent='Informe um e-mail válido.';return}
+  if(pass.length<6){err.textContent='A senha precisa ter ao menos 6 caracteres.';return}
+  const b=$('#a-submit');b.disabled=true;
+  try{await Auth.signIn(mail,pass);boot()}
+  catch(x){err.textContent=/Invalid login/i.test(x.message)?'E-mail ou senha incorretos.':x.message}
+  b.disabled=false;
+});
+
+async function boot(){
+  Store.load();
+  const ok=await Auth.restore();
+  if(!ok){
+    $('#app').classList.add('hidden');$('#login').classList.remove('hidden');
+    $('#sb-box').classList.toggle('hidden',!Config.ok());
+    $('#login-note').textContent='Seus dados de estudo ficam salvos apenas neste navegador.';
+    return;
+  }
+  $('#login').classList.add('hidden');$('#app').classList.remove('hidden');
+  render();
+  try{if(!localStorage.getItem('am_welcomed'))showWelcome()}catch{}
+}
+boot();
+</script>
+</body>
+</html>
